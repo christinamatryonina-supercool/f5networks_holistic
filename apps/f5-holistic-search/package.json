@@ -1,0 +1,19 @@
+{
+  "name": "f5-holistic-search-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "F5 Holistic Search Pulse: Looker extension (LookML project f5networks_holistic).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --preview && node serve.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "@looker/extension-sdk": "^24.20.0",
+    "@looker/sdk": "^24.20.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
