@@ -14,7 +14,8 @@ view: source_freshness {
       FROM "DBO"."F5Networks_Holistic_Search_dtable"
       WHERE NOT COALESCE("IS_PRIOR_YEAR", FALSE)
       GROUP BY 1 ;;
-    datagroup_trigger: f5_holistic_daily
+    # Ephemeral on purpose: snowflake-dwh has no PDT scratch schema, so Looker
+    # inlines this as a subquery (one cheap GROUP BY) instead of persisting it.
   }
 
   dimension: source {

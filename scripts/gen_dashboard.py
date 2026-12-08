@@ -44,9 +44,9 @@ def section(num, title, sub):
     global row
     text(f"section_{num}",
          f'<div style="display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:2px solid {INK}">'
-         f'<span style="background:{RED};color:#fff;font-weight:800;border-radius:6px;padding:2px 10px;font-size:15px">{num}</span>'
-         f'<span style="font-size:20px;font-weight:800;color:{INK}">{title}</span>'
-         f'<span style="font-size:13px;color:{GREY}">{sub}</span></div>', row, 0, 24, 2)
+         f'<span style="background:{RED};color:#fff;font-weight:800;border-radius:6px;padding:2px 9px;font-size:14px">{num}</span>'
+         f'<span style="font-size:20px;font-weight:800;color:{INK};margin-left:10px">{title}</span>'
+         f'<span style="font-size:13px;color:{GREY};margin-left:14px">{sub}</span></div>', row, 0, 24, 2)
     row += 2
 
 
@@ -84,7 +84,7 @@ GRID = dict(type="looker_grid", show_view_names=False, show_row_numbers=False, t
 # =========================================================================== header
 text("header",
      f'<div style="display:flex;align-items:center;gap:18px;background:{INK};border-radius:14px;padding:18px 24px;'
-     f'border-top:4px solid {RED}">'
+     f'border-top:4px solid {RED};overflow:hidden">'
      f'<img src="{LOGO}" style="height:52px;width:52px" alt="F5"/>'
      f'<div><div style="color:#fff;font-size:26px;font-weight:800;letter-spacing:-.3px">Holistic Search — Executive Dashboard</div>'
      f'<div style="color:#C9C9C9;font-size:13px;margin-top:4px">Paid + Organic · North Star: <b style="color:#fff">★ Engaged Sessions</b>'
@@ -130,8 +130,8 @@ text("legend",
      f'<span style="color:{RED};font-weight:800">━</span> This year &nbsp;&nbsp;'
      f'<span style="color:{LY};font-weight:800">━</span> Last year (YoY, same calendar window) &nbsp;·&nbsp; '
      f'Cost metrics: lower is better (<span style="color:#1E7B4D">▼ green</span> / <span style="color:#C8102E">▲ red</span>)</div>',
-     row, 0, 24, 1)
-row += 1
+     row, 0, 24, 2)
+row += 2
 
 el(name="by_theater", title="General performance by theater", model=MODEL, explore=EXPLORE, **GRID,
    fields=[f("theater"), f("total_engaged_sessions"), f("total_engaged_sessions_yoy"), f("paid_click_share"), f("paid_click_share_yoy"),
@@ -172,17 +172,17 @@ stages = [
 for s, (key, name, sub, tiles) in enumerate(stages):
     c = s * 8
     text(f"stage_{key.lower()}",
-         f'<div style="background:{STAGE[key]};color:#fff;border-radius:12px;padding:12px 16px">'
-         f'<div style="font-size:11px;letter-spacing:1.5px;opacity:.8">STAGE {s + 1}</div>'
-         f'<div style="font-size:18px;font-weight:800">{name}</div>'
-         f'<div style="font-size:12px;opacity:.85">{sub}</div></div>', row, c, 8, 2)
+         f'<div style="background:{STAGE[key]};color:#fff;border-radius:12px;padding:10px 16px;line-height:1.35">'
+         f'<div style="font-size:10px;letter-spacing:1.5px;opacity:.8">STAGE {s + 1}</div>'
+         f'<div style="font-size:17px;font-weight:800">{name}</div>'
+         f'<div style="font-size:11.5px;opacity:.85">{sub}</div></div>', row, c, 8, 3)
     for t, (tk, title, cy, cmp_, fmt, pts) in enumerate(tiles):
         el(name=tk, title=title, model=MODEL, explore=EXPLORE, type="single_value", fields=[f(cy), f(cmp_)],
            listen=LISTEN, show_single_value_title=True, single_value_title=title, value_format=fmt,
            show_comparison=True, comparison_type="value" if pts else "change", show_comparison_label=True,
            comparison_label="YoY" if pts else "vs last year", custom_color_enabled=True, custom_color=STAGE[key],
-           row=row + 2 + t * 3, col=c, width=8, height=3)
-row += 11
+           row=row + 3 + t * 3, col=c, width=8, height=3)
+row += 12
 
 # =========================================================================== 3 page type
 section(3, "Page-Type Detail", "Performance by page type · click a type to filter the pages and queries below")
@@ -292,8 +292,8 @@ tbl += "</table>"
 tbl += (f'<div style="margin-top:8px;background:#EEF6EE;border-left:4px solid #1E7B4D;padding:8px 12px;font-size:12px;border-radius:6px">'
         f'<b>Framework benefit:</b> standardizes intent measurement across channels while allowing optimizations toward the '
         f'secondary metrics tailored to each funnel stage.</div>')
-text("glossary_framework", tbl, row, 0, 24, 8)
-row += 8
+text("glossary_framework", tbl, row, 0, 24, 10)
+row += 10
 
 DEFS = [
     ("Holistic", "Engaged Sessions", "North-star signal. A session with meaningful engagement (≥10s active, ≥2 pageviews, or a key event), measured once across paid + organic (Amplitude). Definition pending F5's final spec."),
@@ -325,12 +325,12 @@ def defs_html(items):
 
 
 half = (len(DEFS) + 1) // 2
-text("glossary_defs_1", defs_html(DEFS[:half]), row, 0, 12, 10)
-text("glossary_defs_2", defs_html(DEFS[half:]), row, 12, 12, 10)
-row += 10
+text("glossary_defs_1", defs_html(DEFS[:half]), row, 0, 12, 13)
+text("glossary_defs_2", defs_html(DEFS[half:]), row, 12, 12, 13)
+row += 13
 text("footer", f'<div style="text-align:center;color:{GREY};font-size:11px;padding:6px">'
                f'Holistic Search Executive Dashboard · F5 × DEPT · built from wireframe v5 · '
-               f'Sources: Google Ads, Google Search Console, Semrush, Amplitude, Marketo</div>', row, 0, 24, 1)
+               f'Sources: Google Ads, Google Search Console, Semrush, Amplitude, Marketo</div>', row, 0, 24, 2)
 
 # =========================================================================== filters
 filters = [

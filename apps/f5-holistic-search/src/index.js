@@ -8,7 +8,7 @@ import { createApp } from './app.js';
   const root = document.getElementById('extension-root') || document.body;
   try {
     const extensionSDK = await connectExtensionHost();
-    const sdk = LookerExtensionSDK.create40Client(extensionSDK);
+    const sdk = LookerExtensionSDK.createClient(extensionSDK);
     const api = {
       async run({ fields, filters = {}, sorts = [], limit = 500 }) {
         return sdk.ok(sdk.run_inline_query({

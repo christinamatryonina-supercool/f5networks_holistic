@@ -180,6 +180,7 @@ view: +f5_networks_holistic_search_dtable {
     type: date
     sql: MAX(CASE WHEN ${is_this_year} THEN ${report_raw} END) ;;
     convert_tz: no
+    html: {{ rendered_value | date: "%b %-d, %Y" }} ;;
   }
   measure: count { hidden: yes }
 
