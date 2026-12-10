@@ -17,6 +17,18 @@ export const PERIODS = [
   { key: 'd90', label: 'Last 90 days', expr: '90 days', grain: 'week' },
 ];
 
+// Comparison windows. 'ly' uses the last-year rows stacked in the table (same days last year);
+// the others re-run the query on the same window shifted back and compute the change in the app.
+export const COMPARES = [
+  { key: 'ly', label: 'Same days last year', short: 'YoY', abbr: 'LY', long: 'last year', legend: 'Last year' },
+  { key: 'pq', label: 'Same days previous quarter', short: 'QoQ', abbr: 'PQ', long: 'previous quarter', legend: 'Previous quarter', months: 3 },
+  { key: 'pm', label: 'Same days previous month', short: 'MoM', abbr: 'PM', long: 'previous month', legend: 'Previous month', months: 1 },
+  { key: 'pw', label: 'Same days previous week', short: 'WoW', abbr: 'PW', long: 'previous week', legend: 'Previous week', days: 7 },
+];
+
+// Sources no longer used by F5 reporting: hidden from Data health.
+export const RETIRED_SOURCES = ['Funnel File (Marketo)', 'Semrush'];
+
 export const THEATERS = ['AMER', 'EMEA', 'LATAM', 'APCJ'];
 export const GTM = ['ADSP', 'Security', 'AI'];
 
@@ -31,10 +43,11 @@ const K = (key, label, tag, base, fmt, kind, good, desc, opts = {}) => ({
 export const KPIS = {
   es: K('es', 'Engaged Sessions', 'Holistic', 'total_engaged_sessions', 'compact', 'pct', 'up',
     'North-star signal: Amplitude engaged sessions from paid + organic search, measured once across both channels.', { star: true }),
-  cs: K('cs', 'Click Share', 'Paid', 'paid_click_share', 'pct1', 'pts', 'up',
+  cs: K('cs', 'Paid Click Share', 'Paid', 'paid_click_share', 'pct1', 'pts', 'up',
     'Share of available paid clicks F5 captured for its keyword set (Google Ads). Paid counterpart to organic Share of Voice.'),
   sov: K('sov', 'Share of Voice', 'Organic', 'organic_sov', 'pct2', 'pts', 'up',
-    'Semrush estimated F5 organic traffic ÷ search volume of the tracked keyword set. Organic counterpart to Paid Click Share.'),
+    'F5 share of organic search visibility for the tracked keyword set. Organic counterpart to Paid Click Share. Awaiting source: Semrush is retired and F5 is confirming where SOV will be sent.',
+    { awaiting: true }),
   mql: K('mql', 'MQLs', 'Paid', 'total_paid_mqls', 'int', 'pct', 'up',
     'Marketing Qualified Leads attributed to paid search (Marketo SEM file).'),
   cpes: K('cpes', 'Cost / Engaged Session', 'Paid', 'paid_cost_per_engaged_session', 'usd2', 'pct', 'down',
@@ -88,7 +101,8 @@ export const STAGES = [
 export const PAGE_COLS = [
   { key: 'hc', label: 'Holistic Clicks', cy: f('total_holistic_page_clicks'), yoy: f('total_holistic_page_clicks_yoy'), fmt: 'compact', bar: true },
   { key: 'hi', label: 'Holistic Impr.', cy: f('total_holistic_page_impressions'), yoy: f('total_holistic_page_impressions_yoy'), fmt: 'compact' },
-  { key: 'ps', label: 'Paid Sessions', cy: f('total_paid_sessions'), yoy: f('total_paid_sessions_yoy'), fmt: 'compact', lens: 'paid' },
+  { key: 'pc', label: 'Paid Clicks', cy: f('total_paid_clicks'), yoy: f('total_paid_clicks_yoy'), fmt: 'compact', lens: 'paid',
+    awaiting: 'Empty until the Google Ads data includes the landing page (final URL).' },
   { key: 'oc', label: 'Organic Clicks', cy: f('total_organic_page_clicks'), yoy: f('total_organic_page_clicks_yoy'), fmt: 'compact', lens: 'organic' },
   { key: 'oi', label: 'Organic Impr.', cy: f('total_organic_page_impressions'), yoy: f('total_organic_page_impressions_yoy'), fmt: 'compact', lens: 'organic' },
   { key: 'es', label: '★ Eng. Sessions', cy: f('total_engaged_sessions'), yoy: f('total_engaged_sessions_yoy'), fmt: 'compact' },
@@ -105,8 +119,8 @@ export const RANK = f('organic_rank_range');
 
 export const GLOSSARY = [
   ['Holistic', 'Engaged Sessions', 'North-star signal. A session with meaningful engagement (≥10s active, ≥2 pageviews, or a key event), measured once across paid + organic. Definition pending F5\'s final spec.'],
-  ['Paid', 'Click Share', 'Share of available paid clicks F5 captured for its keyword set (SEM). Paid counterpart to organic Share of Voice.'],
-  ['Organic', 'Share of Voice (SOV)', 'F5\'s share of total organic search visibility for a target keyword set (SEO, Semrush). Organic counterpart to Paid Click Share.'],
+  ['Paid', 'Paid Click Share', 'Share of available paid clicks F5 captured for its keyword set (SEM). Paid counterpart to organic Share of Voice.'],
+  ['Organic', 'Share of Voice (SOV)', 'F5\'s share of total organic search visibility for a target keyword set (SEO). Organic counterpart to Paid Click Share. Awaiting source: to be confirmed by F5.'],
   ['Paid', 'MQLs', 'Marketing Qualified Leads attributed to paid search (SEM).'],
   ['Paid', 'Cost / Engaged Session', 'Paid spend ÷ engaged sessions. Primary efficiency benchmark (lower is better).'],
   ['Paid', 'Cost / MQL', 'Paid spend ÷ MQLs. Secondary efficiency benchmark (lower is better).'],
