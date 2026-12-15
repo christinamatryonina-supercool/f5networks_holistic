@@ -845,7 +845,7 @@ view: +f5_networks_holistic_search_dtable {
     label: "Organic · Clicks (page)"
     group_label: "3 · Organic (SEO)"
     type: sum
-    sql: CASE WHEN ${is_this_year} AND ${source} = 'Google Search Console' THEN ${TABLE}."ORGANIC_PAGE_CLICKS" END ;;
+    sql: CASE WHEN ${is_this_year} AND ${source} = 'Google Search Console' AND ${TABLE}."LANDING_PAGE" IS NOT NULL THEN ${TABLE}."ORGANIC_PAGE_CLICKS" END ;;
     value_format_name: decimal_0
     description: "GSC clicks at page grain. Use on page and page-type analysis."
   }
@@ -854,7 +854,7 @@ view: +f5_networks_holistic_search_dtable {
     label: "Organic · Clicks (page) · LY"
     group_label: "3 · Organic (SEO)"
     type: sum
-    sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'Google Search Console' THEN ${TABLE}."ORGANIC_PAGE_CLICKS" END ;;
+    sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'Google Search Console' AND ${TABLE}."LANDING_PAGE" IS NOT NULL THEN ${TABLE}."ORGANIC_PAGE_CLICKS" END ;;
     value_format_name: decimal_0
     description: "GSC clicks at page grain. Use on page and page-type analysis. Last year, same calendar window."
   }
@@ -872,7 +872,7 @@ view: +f5_networks_holistic_search_dtable {
     label: "Organic · Impressions (page)"
     group_label: "3 · Organic (SEO)"
     type: sum
-    sql: CASE WHEN ${is_this_year} AND ${source} = 'Google Search Console' THEN ${TABLE}."ORGANIC_PAGE_IMPRESSIONS" END ;;
+    sql: CASE WHEN ${is_this_year} AND ${source} = 'Google Search Console' AND ${TABLE}."LANDING_PAGE" IS NOT NULL THEN ${TABLE}."ORGANIC_PAGE_IMPRESSIONS" END ;;
     value_format_name: decimal_0
     description: "Times F5 appeared in organic SERPs (GSC), page grain."
   }
@@ -881,7 +881,7 @@ view: +f5_networks_holistic_search_dtable {
     label: "Organic · Impressions (page) · LY"
     group_label: "3 · Organic (SEO)"
     type: sum
-    sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'Google Search Console' THEN ${TABLE}."ORGANIC_PAGE_IMPRESSIONS" END ;;
+    sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'Google Search Console' AND ${TABLE}."LANDING_PAGE" IS NOT NULL THEN ${TABLE}."ORGANIC_PAGE_IMPRESSIONS" END ;;
     value_format_name: decimal_0
     description: "Times F5 appeared in organic SERPs (GSC), page grain. Last year, same calendar window."
   }

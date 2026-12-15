@@ -103,7 +103,7 @@ section(1, "General Performance",
 K = [
     ("es", "Engaged Sessions", "total_engaged_sessions", "total_engaged_sessions_ly", "Holistic", COMPACT, False, False,
      "North-star signal. Amplitude engaged sessions from paid + organic search, measured once across both channels."),
-    ("cs", "Click Share", "paid_click_share", "paid_click_share_yoy", "Paid", "0.0%", True, False,
+    ("cs", "Paid Click Share", "paid_click_share", "paid_click_share_yoy", "Paid", "0.0%", True, False,
      "Share of available paid clicks F5 captured for its keyword set (Google Ads). Comparison: change in points."),
     ("sov", "Share of Voice", "organic_sov", "organic_sov_yoy", "Organic", "0.00%", True, False,
      "Semrush estimated F5 organic traffic ÷ search volume of the tracked keyword set. Empty while the Semrush feed has no current-year rows."),
@@ -118,10 +118,28 @@ K = [
     ("nswfs", "Natural Search WFS", "total_natural_search_wfs", "total_natural_search_wfs_ly", "Organic", "#,##0", False, False,
      "Web form submits from organic search traffic (Amplitude)."),
 ]
+AWAITING = {"sov"}   # Semrush retired; F5 to confirm the new SOV source
+
+
+def awaiting_card(name, title, tag, r, c, w, h):
+    text(name,
+         f'<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;'
+         f'text-align:center;gap:6px;padding:8px">'
+         f'<span style="font-size:10px;font-weight:800;letter-spacing:1px;color:{GREY}">{tag.upper()}</span>'
+         f'<span style="font-size:15px;font-weight:700;color:{INK}">{title}</span>'
+         f'<span style="font-size:11px;font-weight:700;color:#B85C1E;background:#FBEBDD;border-radius:999px;padding:3px 10px">'
+         f'awaiting source</span>'
+         f'<span style="font-size:11px;color:{GREY}">Semrush is retired · source to be confirmed by F5</span></div>',
+         r, c, w, h)
+
+
 TREND_LY = {"paid_click_share_yoy": "paid_click_share_ly", "organic_sov_yoy": "organic_sov_ly"}
 for i, (key, title, cy, cmp_, tag, fmt, pts, rev, note) in enumerate(K):
     r = row + (i // 4) * 6
     c = (i % 4) * 6
+    if key in AWAITING:
+        awaiting_card(f"kpi_{key}", title, tag, r, c, 6, 6)
+        continue
     kpi(f"kpi_{key}", title, cy, cmp_, tag, fmt, note, r, c, pts=pts, reverse=rev)
     trend(f"trend_{key}", cy, TREND_LY.get(cmp_, cmp_), fmt, r + 3, c)
 row += 12
@@ -141,7 +159,7 @@ el(name="by_theater", title="General performance by theater", model=MODEL, explo
    sorts=[f("theater")], listen={"Period": f("report_date"), "GTM Pillar": f("gtm_pillar")},
    series_labels={f("total_engaged_sessions"): "★ Engaged Sessions", f("total_engaged_sessions_yoy"): "YoY",
                   f("paid_click_share"): "Paid Click Share", f("paid_click_share_yoy"): "YoY",
-                  f("organic_sov"): "Organic SOV", f("organic_sov_yoy"): "YoY",
+                  f("organic_sov"): "Organic SOV (awaiting source)", f("organic_sov_yoy"): "YoY",
                   f("total_paid_mqls"): "MQLs", f("total_paid_mqls_yoy"): "YoY",
                   f("paid_cost_per_engaged_session"): "Cost / Eng. Sess.", f("paid_cost_per_engaged_session_yoy"): "YoY",
                   f("paid_cost_per_mql"): "Cost / MQL", f("paid_cost_per_mql_yoy"): "YoY",
@@ -177,6 +195,9 @@ for s, (key, name, sub, tiles) in enumerate(stages):
          f'<div style="font-size:17px;font-weight:800">{name}</div>'
          f'<div style="font-size:11.5px;opacity:.85">{sub}</div></div>', row, c, 8, 3)
     for t, (tk, title, cy, cmp_, fmt, pts) in enumerate(tiles):
+        if tk == "f_sov":
+            awaiting_card(tk, title, "Organic", row + 3 + t * 3, c, 8, 3)
+            continue
         el(name=tk, title=title, model=MODEL, explore=EXPLORE, type="single_value", fields=[f(cy), f(cmp_)],
            listen=LISTEN, show_single_value_title=True, single_value_title=title, value_format=fmt,
            show_comparison=True, comparison_type="value" if pts else "change", show_comparison_label=True,
@@ -187,15 +208,16 @@ row += 12
 # =========================================================================== 3 page type
 section(3, "Page-Type Detail", "Performance by page type · click a type to filter the pages and queries below")
 PAGE_FIELDS = ["total_holistic_page_clicks", "total_holistic_page_clicks_yoy", "total_holistic_page_impressions",
-               "total_holistic_page_impressions_yoy", "total_paid_sessions", "total_paid_sessions_yoy",
+               "total_holistic_page_impressions_yoy", "total_paid_clicks", "total_paid_clicks_yoy",
                "total_organic_page_clicks", "total_organic_page_clicks_yoy", "total_organic_page_impressions",
                "total_organic_page_impressions_yoy", "organic_rank_range"]
 PAGE_LABELS = {f("total_holistic_page_clicks"): "Holistic Clicks", f("total_holistic_page_impressions"): "Holistic Impr.",
-               f("total_paid_sessions"): "Paid Sessions", f("total_organic_page_clicks"): "Organic Clicks",
+               f("total_paid_clicks"): "Paid Clicks", f("total_organic_page_clicks"): "Organic Clicks",
                f("total_organic_page_impressions"): "Organic Impr.", f("organic_rank_range"): "Organic Rank (min–max)",
                **{f(x): "YoY" for x in PAGE_FIELDS if x.endswith("_yoy")}}
-PAGE_NOTE = ("Google Ads rows carry no landing page, so paid is shown as Amplitude paid landing sessions; "
-             "Holistic Clicks on page tables is effectively organic. Organic rank is min–max, not average.")
+PAGE_NOTE = ("Paid Clicks by page is estimated: Google Ads doesn't report clicks by landing page, so each keyword's "
+             "clicks are split across its ad group's landing pages by their share of ad clicks (about 12% exact, 88% estimated). "
+             "Organic rank is min–max, not average.")
 el(name="page_type", title="Performance by page type", model=MODEL, explore=EXPLORE, **GRID,
    fields=[f("page_type_group")] + [f(x) for x in PAGE_FIELDS], sorts=[f("page_type_group")],
    listen=LISTEN_PAGE, series_labels={f("page_type_group"): "Page Type", **PAGE_LABELS},
@@ -297,8 +319,8 @@ row += 10
 
 DEFS = [
     ("Holistic", "Engaged Sessions", "North-star signal. A session with meaningful engagement (≥10s active, ≥2 pageviews, or a key event), measured once across paid + organic (Amplitude). Definition pending F5's final spec."),
-    ("Paid", "Click Share", "Share of available paid clicks F5 captured for its keyword set (Google Ads). Paid counterpart to organic Share of Voice."),
-    ("Organic", "Share of Voice (SOV)", "F5's estimated organic traffic ÷ total search volume of the tracked keyword set (Semrush). Organic counterpart to Paid Click Share."),
+    ("Paid", "Paid Click Share", "Share of available paid clicks F5 captured for its keyword set (Google Ads). Paid counterpart to organic Share of Voice."),
+    ("Organic", "Share of Voice (SOV)", "F5's share of organic search visibility for the tracked keyword set. Organic counterpart to Paid Click Share. Awaiting source: Semrush is retired and F5 is confirming the new source."),
     ("Paid", "MQLs", "Marketing Qualified Leads attributed to paid search (Marketo SEM file)."),
     ("Paid", "Cost / Engaged Session", "Paid spend ÷ paid engaged sessions. Primary efficiency benchmark (lower is better)."),
     ("Paid", "Cost / MQL", "Paid spend ÷ paid MQLs. Secondary efficiency benchmark (lower is better)."),
@@ -330,7 +352,7 @@ text("glossary_defs_2", defs_html(DEFS[half:]), row, 12, 12, 13)
 row += 13
 text("footer", f'<div style="text-align:center;color:{GREY};font-size:11px;padding:6px">'
                f'Holistic Search Executive Dashboard · F5 × DEPT · built from wireframe v5 · '
-               f'Sources: Google Ads, Google Search Console, Semrush, Amplitude, Marketo</div>', row, 0, 24, 2)
+               f'Sources: Google Ads, Google Search Console, Amplitude, Marketo SEM file</div>', row, 0, 24, 2)
 
 # =========================================================================== filters
 filters = [

@@ -16,6 +16,9 @@ COND = {
     "gads":       "${source} = 'Google Ads'",
     "gads_conv":  "${source} = 'Google Ads (Conversions)'",
     "gsc":        "${source} = 'Google Search Console'",
+    # Page-grain GSC columns only mean something on rows that have a page. GSC rows without a page
+    # carry reconciliation values (negative page clicks / impressions) that showed up as "Unclassified".
+    "gsc_page":   "${source} = 'Google Search Console' AND ${TABLE}.\"LANDING_PAGE\" IS NOT NULL",
     "semrush":    "${source} = 'Semrush'",
     "sem_all":    "${source} = 'SEM File (Marketo)' AND ${channel} IN ('Paid','Organic')",
     "sem_paid":   "${source} = 'SEM File (Marketo)' AND ${channel} = 'Paid'",
@@ -53,8 +56,8 @@ SUMS = [
     ("organic_mqls", "Organic · MQLs", "MQLS", "sem_org", "3 · Organic (SEO)", "decimal_0", "up", False, "MQLs attributed to organic search, Marketo SEM file."),
     ("organic_clicks", "Organic · Clicks (query)", "ORGANIC_CLICKS", "gsc", "3 · Organic (SEO)", "decimal_0", "up", False, "GSC clicks at query grain. Use on query-level analysis."),
     ("organic_impressions", "Organic · Impressions (query)", "ORGANIC_IMPRESSIONS", "gsc", "3 · Organic (SEO)", "decimal_0", "up", False, "GSC impressions at query grain."),
-    ("organic_page_clicks", "Organic · Clicks (page)", "ORGANIC_PAGE_CLICKS", "gsc", "3 · Organic (SEO)", "decimal_0", "up", False, "GSC clicks at page grain. Use on page and page-type analysis."),
-    ("organic_page_impressions", "Organic · Impressions (page)", "ORGANIC_PAGE_IMPRESSIONS", "gsc", "3 · Organic (SEO)", "decimal_0", "up", False, "Times F5 appeared in organic SERPs (GSC), page grain."),
+    ("organic_page_clicks", "Organic · Clicks (page)", "ORGANIC_PAGE_CLICKS", "gsc_page", "3 · Organic (SEO)", "decimal_0", "up", False, "GSC clicks at page grain. Use on page and page-type analysis."),
+    ("organic_page_impressions", "Organic · Impressions (page)", "ORGANIC_PAGE_IMPRESSIONS", "gsc_page", "3 · Organic (SEO)", "decimal_0", "up", False, "Times F5 appeared in organic SERPs (GSC), page grain."),
     ("organic_pos_x_impr", "Organic · Position × Impressions", "ORGANIC_POSITION_X_IMPR", "gsc", "3 · Organic (SEO)", "decimal_0", "none", True, ""),
     ("semrush_traffic", "Organic · Semrush Traffic", "SEMRUSH_TRAFFIC", "semrush", "3 · Organic (SEO)", "decimal_0", "up", True, ""),
     ("semrush_volume", "Organic · Semrush Search Volume", "SEARCH_VOLUME", "semrush", "3 · Organic (SEO)", "decimal_0", "up", True, ""),

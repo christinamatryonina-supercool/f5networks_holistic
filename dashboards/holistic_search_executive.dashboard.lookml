@@ -105,7 +105,7 @@
     y_axes: [{"showLabels": false, "showValues": false, "series": [{"id": "f5_networks_holistic_search_dtable.total_engaged_sessions"}, {"id": "f5_networks_holistic_search_dtable.total_engaged_sessions_ly"}]}]
     y_axis_gridlines: false
   - name: "kpi_cs"
-    title: "Paid · Click Share"
+    title: "Paid · Paid Click Share"
     model: "f5networks_holistic"
     explore: "holistic_search"
     type: "single_value"
@@ -125,7 +125,7 @@
     show_comparison: true
     show_comparison_label: true
     show_single_value_title: true
-    single_value_title: "Click Share"
+    single_value_title: "Paid Click Share"
     value_format: "0.0%"
     width: 6
   - name: "trend_cs"
@@ -160,60 +160,13 @@
     y_axes: [{"showLabels": false, "showValues": false, "series": [{"id": "f5_networks_holistic_search_dtable.paid_click_share"}, {"id": "f5_networks_holistic_search_dtable.paid_click_share_ly"}]}]
     y_axis_gridlines: false
   - name: "kpi_sov"
-    title: "Organic · Share of Voice"
-    model: "f5networks_holistic"
-    explore: "holistic_search"
-    type: "single_value"
-    fields: ["f5_networks_holistic_search_dtable.organic_sov", "f5_networks_holistic_search_dtable.organic_sov_yoy"]
-    listen: {"Period": "f5_networks_holistic_search_dtable.report_date", "Theater": "f5_networks_holistic_search_dtable.theater", "GTM Pillar": "f5_networks_holistic_search_dtable.gtm_pillar"}
+    type: "text"
+    body_text: "<div style=\"height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8px\"><span style=\"font-size:10px;font-weight:800;letter-spacing:1px;color:#6B6B6B\">ORGANIC</span><span style=\"font-size:15px;font-weight:700;color:#0F0F10\">Share of Voice</span><span style=\"font-size:11px;font-weight:700;color:#B85C1E;background:#FBEBDD;border-radius:999px;padding:3px 10px\">awaiting source</span><span style=\"font-size:11px;color:#6B6B6B\">Semrush is retired · source to be confirmed by F5</span></div>"
     col: 12
-    comparison_label: "YoY"
-    comparison_reverse_colors: false
-    comparison_type: "value"
-    custom_color: "#0F0F10"
-    custom_color_enabled: true
-    height: 3
-    note_display: "hover"
-    note_state: "collapsed"
-    note_text: "Semrush estimated F5 organic traffic ÷ search volume of the tracked keyword set. Empty while the Semrush feed has no current-year rows."
+    height: 6
     row: 5
-    show_comparison: true
-    show_comparison_label: true
-    show_single_value_title: true
-    single_value_title: "Share of Voice"
-    value_format: "0.00%"
+    title_text: ""
     width: 6
-  - name: "trend_sov"
-    title: ""
-    model: "f5networks_holistic"
-    explore: "holistic_search"
-    type: "looker_area"
-    fields: ["f5_networks_holistic_search_dtable.report_week", "f5_networks_holistic_search_dtable.organic_sov", "f5_networks_holistic_search_dtable.organic_sov_ly"]
-    sorts: ["f5_networks_holistic_search_dtable.report_week"]
-    limit: 60
-    listen: {"Period": "f5_networks_holistic_search_dtable.report_date", "Theater": "f5_networks_holistic_search_dtable.theater", "GTM Pillar": "f5_networks_holistic_search_dtable.gtm_pillar"}
-    col: 12
-    defaults_version: 1
-    fill_opacity: 0.12
-    height: 3
-    interpolation: "monotone"
-    point_style: "none"
-    row: 8
-    series_colors: {"f5_networks_holistic_search_dtable.organic_sov": "#E4002B", "f5_networks_holistic_search_dtable.organic_sov_ly": "#A7A9AC"}
-    series_labels: {"f5_networks_holistic_search_dtable.organic_sov": "This year", "f5_networks_holistic_search_dtable.organic_sov_ly": "Last year"}
-    series_types: {"f5_networks_holistic_search_dtable.organic_sov_ly": "line"}
-    show_legend: false
-    show_view_names: false
-    show_x_axis_label: false
-    show_x_axis_ticks: true
-    show_y_axis_labels: false
-    show_y_axis_ticks: false
-    title_hidden: true
-    width: 6
-    x_axis_datetime_label: "%b %d"
-    x_axis_gridlines: false
-    y_axes: [{"showLabels": false, "showValues": false, "series": [{"id": "f5_networks_holistic_search_dtable.organic_sov"}, {"id": "f5_networks_holistic_search_dtable.organic_sov_ly"}]}]
-    y_axis_gridlines: false
   - name: "kpi_mql"
     title: "Paid · MQLs"
     model: "f5networks_holistic"
@@ -521,7 +474,7 @@
     note_text: "APCJ has no paid search. GSC rows are mostly 'Unassigned' upstream, so organic share metrics are global only."
     row: 19
     rows_font_size: "12"
-    series_labels: {"f5_networks_holistic_search_dtable.total_engaged_sessions": "★ Engaged Sessions", "f5_networks_holistic_search_dtable.total_engaged_sessions_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_click_share": "Paid Click Share", "f5_networks_holistic_search_dtable.paid_click_share_yoy": "YoY", "f5_networks_holistic_search_dtable.organic_sov": "Organic SOV", "f5_networks_holistic_search_dtable.organic_sov_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_mqls": "MQLs", "f5_networks_holistic_search_dtable.total_paid_mqls_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session": "Cost / Eng. Sess.", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_cost_per_mql": "Cost / MQL", "f5_networks_holistic_search_dtable.paid_cost_per_mql_yoy": "YoY", "f5_networks_holistic_search_dtable.total_natural_search_visits": "Natural Search Visits", "f5_networks_holistic_search_dtable.total_natural_search_visits_yoy": "YoY", "f5_networks_holistic_search_dtable.total_natural_search_wfs": "Natural Search WFS", "f5_networks_holistic_search_dtable.total_natural_search_wfs_yoy": "YoY"}
+    series_labels: {"f5_networks_holistic_search_dtable.total_engaged_sessions": "★ Engaged Sessions", "f5_networks_holistic_search_dtable.total_engaged_sessions_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_click_share": "Paid Click Share", "f5_networks_holistic_search_dtable.paid_click_share_yoy": "YoY", "f5_networks_holistic_search_dtable.organic_sov": "Organic SOV (awaiting source)", "f5_networks_holistic_search_dtable.organic_sov_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_mqls": "MQLs", "f5_networks_holistic_search_dtable.total_paid_mqls_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session": "Cost / Eng. Sess.", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_cost_per_mql": "Cost / MQL", "f5_networks_holistic_search_dtable.paid_cost_per_mql_yoy": "YoY", "f5_networks_holistic_search_dtable.total_natural_search_visits": "Natural Search Visits", "f5_networks_holistic_search_dtable.total_natural_search_visits_yoy": "YoY", "f5_networks_holistic_search_dtable.total_natural_search_wfs": "Natural Search WFS", "f5_networks_holistic_search_dtable.total_natural_search_wfs_yoy": "YoY"}
     show_row_numbers: false
     show_row_totals: false
     show_totals: true
@@ -587,24 +540,12 @@
     value_format: "0.0%"
     width: 8
   - name: "f_sov"
-    title: "Organic SOV"
-    model: "f5networks_holistic"
-    explore: "holistic_search"
-    type: "single_value"
-    fields: ["f5_networks_holistic_search_dtable.organic_sov", "f5_networks_holistic_search_dtable.organic_sov_yoy"]
-    listen: {"Period": "f5_networks_holistic_search_dtable.report_date", "Theater": "f5_networks_holistic_search_dtable.theater", "GTM Pillar": "f5_networks_holistic_search_dtable.gtm_pillar"}
+    type: "text"
+    body_text: "<div style=\"height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8px\"><span style=\"font-size:10px;font-weight:800;letter-spacing:1px;color:#6B6B6B\">ORGANIC</span><span style=\"font-size:15px;font-weight:700;color:#0F0F10\">Organic SOV</span><span style=\"font-size:11px;font-weight:700;color:#B85C1E;background:#FBEBDD;border-radius:999px;padding:3px 10px\">awaiting source</span><span style=\"font-size:11px;color:#6B6B6B\">Semrush is retired · source to be confirmed by F5</span></div>"
     col: 0
-    comparison_label: "YoY"
-    comparison_type: "value"
-    custom_color: "#2B2B2E"
-    custom_color_enabled: true
     height: 3
     row: 36
-    show_comparison: true
-    show_comparison_label: true
-    show_single_value_title: true
-    single_value_title: "Organic SOV"
-    value_format: "0.00%"
+    title_text: ""
     width: 8
   - name: "stage_consideration"
     type: "text"
@@ -755,7 +696,7 @@
     model: "f5networks_holistic"
     explore: "holistic_search"
     type: "looker_grid"
-    fields: ["f5_networks_holistic_search_dtable.page_type_group", "f5_networks_holistic_search_dtable.total_holistic_page_clicks", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy", "f5_networks_holistic_search_dtable.total_holistic_page_impressions", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy", "f5_networks_holistic_search_dtable.total_paid_sessions", "f5_networks_holistic_search_dtable.total_paid_sessions_yoy", "f5_networks_holistic_search_dtable.total_organic_page_clicks", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy", "f5_networks_holistic_search_dtable.total_organic_page_impressions", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy", "f5_networks_holistic_search_dtable.organic_rank_range"]
+    fields: ["f5_networks_holistic_search_dtable.page_type_group", "f5_networks_holistic_search_dtable.total_holistic_page_clicks", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy", "f5_networks_holistic_search_dtable.total_holistic_page_impressions", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy", "f5_networks_holistic_search_dtable.total_paid_clicks", "f5_networks_holistic_search_dtable.total_paid_clicks_yoy", "f5_networks_holistic_search_dtable.total_organic_page_clicks", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy", "f5_networks_holistic_search_dtable.total_organic_page_impressions", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy", "f5_networks_holistic_search_dtable.organic_rank_range"]
     sorts: ["f5_networks_holistic_search_dtable.page_type_group"]
     listen: {"Period": "f5_networks_holistic_search_dtable.report_date", "Theater": "f5_networks_holistic_search_dtable.theater", "GTM Pillar": "f5_networks_holistic_search_dtable.gtm_pillar", "Page Type": "f5_networks_holistic_search_dtable.page_type_group"}
     col: 0
@@ -771,10 +712,10 @@
     minimum_column_width: 70
     note_display: "hover"
     note_state: "collapsed"
-    note_text: "Google Ads rows carry no landing page, so paid is shown as Amplitude paid landing sessions; Holistic Clicks on page tables is effectively organic. Organic rank is min–max, not average."
+    note_text: "Paid Clicks by page is estimated: Google Ads doesn't report clicks by landing page, so each keyword's clicks are split across its ad group's landing pages by their share of ad clicks (about 12% exact, 88% estimated). Organic rank is min–max, not average."
     row: 41
     rows_font_size: "12"
-    series_labels: {"f5_networks_holistic_search_dtable.page_type_group": "Page Type", "f5_networks_holistic_search_dtable.total_holistic_page_clicks": "Holistic Clicks", "f5_networks_holistic_search_dtable.total_holistic_page_impressions": "Holistic Impr.", "f5_networks_holistic_search_dtable.total_paid_sessions": "Paid Sessions", "f5_networks_holistic_search_dtable.total_organic_page_clicks": "Organic Clicks", "f5_networks_holistic_search_dtable.total_organic_page_impressions": "Organic Impr.", "f5_networks_holistic_search_dtable.organic_rank_range": "Organic Rank (min–max)", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_sessions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy": "YoY"}
+    series_labels: {"f5_networks_holistic_search_dtable.page_type_group": "Page Type", "f5_networks_holistic_search_dtable.total_holistic_page_clicks": "Holistic Clicks", "f5_networks_holistic_search_dtable.total_holistic_page_impressions": "Holistic Impr.", "f5_networks_holistic_search_dtable.total_paid_clicks": "Paid Clicks", "f5_networks_holistic_search_dtable.total_organic_page_clicks": "Organic Clicks", "f5_networks_holistic_search_dtable.total_organic_page_impressions": "Organic Impr.", "f5_networks_holistic_search_dtable.organic_rank_range": "Organic Rank (min–max)", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy": "YoY"}
     show_row_numbers: false
     show_row_totals: false
     show_totals: true
@@ -796,7 +737,7 @@
     model: "f5networks_holistic"
     explore: "holistic_search"
     type: "looker_grid"
-    fields: ["f5_networks_holistic_search_dtable.landing_page", "f5_networks_holistic_search_dtable.total_holistic_page_clicks", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy", "f5_networks_holistic_search_dtable.total_holistic_page_impressions", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy", "f5_networks_holistic_search_dtable.total_paid_sessions", "f5_networks_holistic_search_dtable.total_paid_sessions_yoy", "f5_networks_holistic_search_dtable.total_organic_page_clicks", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy", "f5_networks_holistic_search_dtable.total_organic_page_impressions", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy", "f5_networks_holistic_search_dtable.organic_rank_range"]
+    fields: ["f5_networks_holistic_search_dtable.landing_page", "f5_networks_holistic_search_dtable.total_holistic_page_clicks", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy", "f5_networks_holistic_search_dtable.total_holistic_page_impressions", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy", "f5_networks_holistic_search_dtable.total_paid_clicks", "f5_networks_holistic_search_dtable.total_paid_clicks_yoy", "f5_networks_holistic_search_dtable.total_organic_page_clicks", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy", "f5_networks_holistic_search_dtable.total_organic_page_impressions", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy", "f5_networks_holistic_search_dtable.organic_rank_range"]
     sorts: ["f5_networks_holistic_search_dtable.total_holistic_page_clicks desc"]
     limit: 50
     filters: {"f5_networks_holistic_search_dtable.landing_page": "-NULL"}
@@ -814,10 +755,10 @@
     minimum_column_width: 70
     note_display: "hover"
     note_state: "collapsed"
-    note_text: "Google Ads rows carry no landing page, so paid is shown as Amplitude paid landing sessions; Holistic Clicks on page tables is effectively organic. Organic rank is min–max, not average. Top 50 by holistic clicks."
+    note_text: "Paid Clicks by page is estimated: Google Ads doesn't report clicks by landing page, so each keyword's clicks are split across its ad group's landing pages by their share of ad clicks (about 12% exact, 88% estimated). Organic rank is min–max, not average. Top 50 by holistic clicks."
     row: 50
     rows_font_size: "12"
-    series_labels: {"f5_networks_holistic_search_dtable.landing_page": "Landing Page", "f5_networks_holistic_search_dtable.total_holistic_page_clicks": "Holistic Clicks", "f5_networks_holistic_search_dtable.total_holistic_page_impressions": "Holistic Impr.", "f5_networks_holistic_search_dtable.total_paid_sessions": "Paid Sessions", "f5_networks_holistic_search_dtable.total_organic_page_clicks": "Organic Clicks", "f5_networks_holistic_search_dtable.total_organic_page_impressions": "Organic Impr.", "f5_networks_holistic_search_dtable.organic_rank_range": "Organic Rank (min–max)", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_sessions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy": "YoY"}
+    series_labels: {"f5_networks_holistic_search_dtable.landing_page": "Landing Page", "f5_networks_holistic_search_dtable.total_holistic_page_clicks": "Holistic Clicks", "f5_networks_holistic_search_dtable.total_holistic_page_impressions": "Holistic Impr.", "f5_networks_holistic_search_dtable.total_paid_clicks": "Paid Clicks", "f5_networks_holistic_search_dtable.total_organic_page_clicks": "Organic Clicks", "f5_networks_holistic_search_dtable.total_organic_page_impressions": "Organic Impr.", "f5_networks_holistic_search_dtable.organic_rank_range": "Organic Rank (min–max)", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy": "YoY"}
     show_row_numbers: false
     show_row_totals: false
     show_totals: true
@@ -961,7 +902,7 @@
     width: 24
   - name: "glossary_defs_1"
     type: "text"
-    body_text: "<div style=\"font-size:13px\"><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDECEF;color:#E4002B;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">HOLISTIC</span> <b style=\"color:#0F0F10\">Engaged Sessions</b><div style=\"color:#6B6B6B;margin-top:3px\">North-star signal. A session with meaningful engagement (≥10s active, ≥2 pageviews, or a key event), measured once across paid + organic (Amplitude). Definition pending F5's final spec.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Click Share</b><div style=\"color:#6B6B6B;margin-top:3px\">Share of available paid clicks F5 captured for its keyword set (Google Ads). Paid counterpart to organic Share of Voice.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Share of Voice (SOV)</b><div style=\"color:#6B6B6B;margin-top:3px\">F5's estimated organic traffic ÷ total search volume of the tracked keyword set (Semrush). Organic counterpart to Paid Click Share.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">MQLs</b><div style=\"color:#6B6B6B;margin-top:3px\">Marketing Qualified Leads attributed to paid search (Marketo SEM file).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Cost / Engaged Session</b><div style=\"color:#6B6B6B;margin-top:3px\">Paid spend ÷ paid engaged sessions. Primary efficiency benchmark (lower is better).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Cost / MQL</b><div style=\"color:#6B6B6B;margin-top:3px\">Paid spend ÷ paid MQLs. Secondary efficiency benchmark (lower is better).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Natural Search Visits</b><div style=\"color:#6B6B6B;margin-top:3px\">Organic (SEO) sessions from search engines (Amplitude).</div></div></div>"
+    body_text: "<div style=\"font-size:13px\"><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDECEF;color:#E4002B;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">HOLISTIC</span> <b style=\"color:#0F0F10\">Engaged Sessions</b><div style=\"color:#6B6B6B;margin-top:3px\">North-star signal. A session with meaningful engagement (≥10s active, ≥2 pageviews, or a key event), measured once across paid + organic (Amplitude). Definition pending F5's final spec.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Paid Click Share</b><div style=\"color:#6B6B6B;margin-top:3px\">Share of available paid clicks F5 captured for its keyword set (Google Ads). Paid counterpart to organic Share of Voice.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Share of Voice (SOV)</b><div style=\"color:#6B6B6B;margin-top:3px\">F5's share of organic search visibility for the tracked keyword set. Organic counterpart to Paid Click Share. Awaiting source: Semrush is retired and F5 is confirming the new source.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">MQLs</b><div style=\"color:#6B6B6B;margin-top:3px\">Marketing Qualified Leads attributed to paid search (Marketo SEM file).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Cost / Engaged Session</b><div style=\"color:#6B6B6B;margin-top:3px\">Paid spend ÷ paid engaged sessions. Primary efficiency benchmark (lower is better).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Cost / MQL</b><div style=\"color:#6B6B6B;margin-top:3px\">Paid spend ÷ paid MQLs. Secondary efficiency benchmark (lower is better).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Natural Search Visits</b><div style=\"color:#6B6B6B;margin-top:3px\">Organic (SEO) sessions from search engines (Amplitude).</div></div></div>"
     col: 0
     height: 13
     row: 92
@@ -977,7 +918,7 @@
     width: 12
   - name: "footer"
     type: "text"
-    body_text: "<div style=\"text-align:center;color:#6B6B6B;font-size:11px;padding:6px\">Holistic Search Executive Dashboard · F5 × DEPT · built from wireframe v5 · Sources: Google Ads, Google Search Console, Semrush, Amplitude, Marketo</div>"
+    body_text: "<div style=\"text-align:center;color:#6B6B6B;font-size:11px;padding:6px\">Holistic Search Executive Dashboard · F5 × DEPT · built from wireframe v5 · Sources: Google Ads, Google Search Console, Amplitude, Marketo SEM file</div>"
     col: 0
     height: 2
     row: 105
