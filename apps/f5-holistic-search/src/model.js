@@ -102,7 +102,7 @@ export const PAGE_COLS = [
   { key: 'hc', label: 'Holistic Clicks', cy: f('total_holistic_page_clicks'), yoy: f('total_holistic_page_clicks_yoy'), fmt: 'compact', bar: true },
   { key: 'hi', label: 'Holistic Impr.', cy: f('total_holistic_page_impressions'), yoy: f('total_holistic_page_impressions_yoy'), fmt: 'compact' },
   { key: 'pc', label: 'Paid Clicks', cy: f('total_paid_clicks'), yoy: f('total_paid_clicks_yoy'), fmt: 'compact', lens: 'paid',
-    awaiting: 'Empty until the Google Ads data includes the landing page (final URL).' },
+    awaiting: 'Estimated by ad group: Google Ads does not report clicks by landing page, so each keyword\'s clicks are split across its ad group\'s landing pages.' },
   { key: 'oc', label: 'Organic Clicks', cy: f('total_organic_page_clicks'), yoy: f('total_organic_page_clicks_yoy'), fmt: 'compact', lens: 'organic' },
   { key: 'oi', label: 'Organic Impr.', cy: f('total_organic_page_impressions'), yoy: f('total_organic_page_impressions_yoy'), fmt: 'compact', lens: 'organic' },
   { key: 'es', label: '★ Eng. Sessions', cy: f('total_engaged_sessions'), yoy: f('total_engaged_sessions_yoy'), fmt: 'compact' },

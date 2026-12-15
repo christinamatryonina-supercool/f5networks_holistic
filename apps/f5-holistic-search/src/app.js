@@ -415,7 +415,7 @@ export function createApp(root, api, host = {}) {
     return `
       <div class="sec"><div class="num">3</div><h2>Page-Type Detail</h2><span class="sub">Click a type to filter pages and queries · change ${esc(vsText())}</span><span style="margin-left:auto">${crumbs}</span></div>
       <div class="card">${errBox('pageTypes')}${pt ? metricTable({ id: 'pt', rows: pt, nameField: f('page_type_group'), nameLabel: 'Page Type', cols: PAGE_COLS, selected: state.pageType, act: 'pageType', totalRow: t1('pageTypesTotal') }) : skel(260)}
-        <div class="note" style="margin-top:10px"><b>Paid Clicks</b> shows "—" by page until the Google Ads data includes the landing page (final URL). Holistic Clicks on page tables is therefore organic for now. Organic rank is min–max, not average.</div></div>
+        <div class="note" style="margin-top:10px"><b>Paid Clicks by page is estimated.</b> Google Ads doesn't report clicks by landing page, so each keyword's clicks are split across its ad group's landing pages by their share of ad clicks (about 12% exact, 88% estimated). Organic rank is min–max, not average.</div></div>
       <div class="sec"><div class="num">4</div><h2>Page-Level Detail</h2><span class="sub">${state.pageType ? `Pages in <b>${esc(state.pageType)}</b>` : 'Landing pages'} · click a page to see its queries</span>
         <input class="search" style="margin-left:auto" placeholder="Filter pages (contains)…" data-act="search" value="${esc(state.pageSearch)}"/></div>
       <div class="card">${errBox('pages')}${pg ? metricTable({ id: 'pg', rows: pg, nameField: f('landing_page'), nameLabel: 'Landing Page', cols: PAGE_COLS, selected: state.page, act: 'page', search: state.pageSearch, paged: true, totalRow: t1('pagesTotal') }) : skel(320)}</div>
@@ -469,7 +469,7 @@ export function createApp(root, api, host = {}) {
           <p><b>Comparison.</b> "Same days last year" uses last year's rows, stacked onto this year's calendar and capped at each source's latest day. "Same days previous quarter / month / week" compares the same window moved back by a quarter, a month or 7 days, up to the last loaded day.</p>
           <p><b>One owner per metric.</b> Sessions and engagement come from Amplitude, spend and paid clicks from Google Ads, organic clicks and rank from Search Console, MQLs and pipeline from the Marketo SEM file. They never double-count. Share of Voice is awaiting its new source.</p>
           <p><b>F5 fiscal calendar.</b> FY starts October 1: Fiscal QTD and YTD follow it.</p>
-          <p><b>Known gaps.</b> Google Ads has no landing page, so Paid Clicks by page shows "—". GSC theater is mostly "Unassigned". APCJ has no paid search. Key Site Actions await F5's framework.</p>
+          <p><b>Known gaps.</b> Paid Clicks by page is estimated by ad group (Google Ads has no clicks by landing page). GSC theater is mostly "Unassigned". APCJ has no paid search. Key Site Actions await F5's framework.</p>
           <p><button class="seg" style="padding:6px 14px;border-radius:999px" data-act="openDash">Open the classic LookML dashboard ↗</button></p></div></div>
       </div>`;
   }
@@ -486,7 +486,7 @@ export function createApp(root, api, host = {}) {
     el.innerHTML = `
       <header class="hero">
         <div class="brand"><div class="logo">${logo}</div>
-          <div><h1>Holistic Search Pulse</h1><div class="sub">Paid + Organic · North Star: <b>★ Engaged Sessions</b> · F5 × DEPT</div></div>
+          <div><div class="sub">Paid + Organic · North Star: <b>★ Engaged Sessions</b> · F5 × DEPT</div></div>
           <div class="hero-right">
             <span class="fresh"><i></i>${th ? `Data through ${longDate(th)}` : 'Loading…'}</span>
             <button class="icon-btn" data-act="refresh" title="Re-run queries">↻</button>
