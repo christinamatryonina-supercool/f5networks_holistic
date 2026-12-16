@@ -26,6 +26,11 @@ export const COMPARES = [
   { key: 'pw', label: 'Same days previous week', short: 'WoW', abbr: 'PW', long: 'previous week', legend: 'Previous week', days: 7 },
 ];
 
+// Amplitude changed how it counts sessions / engaged sessions in early Sep 2026 (sessions -60%,
+// engagement rate 13% -> 71%). Comparisons that reach back before this date are not like-for-like.
+export const AMP_BREAK = '2026-09-01';
+export const AMP_BREAK_KPIS = ['es', 'er', 'sess', 'nsv', 'ret', 'cpes', 'llme'];
+
 // Sources no longer used by F5 reporting: hidden from Data health.
 export const RETIRED_SOURCES = ['Funnel File (Marketo)', 'Semrush'];
 
@@ -69,7 +74,8 @@ export const KPIS = {
   opos: K('opos', 'Avg. Organic Position', 'Organic', 'organic_avg_position', 'dec1', 'diff', 'down', 'Impression-weighted average ranking position. Lower is better.'),
   // funnel
   ksa: K('ksa', 'Key Site Actions (HVAs)', 'Holistic', 'total_key_site_actions', 'int', 'pct', 'up',
-    'High-value on-site actions (doc views, demo requests, tool usage). Framework pending F5 approval.', { pending: true }),
+    'High-value on-site actions (doc views, demo requests, tool usage). Framework pending F5 approval.',
+    { awaiting: true, pill: 'pending', note: 'Waiting for the HVA column in the Amplitude file' }),
   ret: K('ret', 'Return Visitors', 'Holistic', 'total_returning_visitors', 'compact', 'pct', 'up', 'Returning visitors from paid + organic search (Amplitude).'),
   er: K('er', 'Engagement Rate', 'Holistic', 'engagement_rate', 'pct1', 'pts', 'up', 'Engaged sessions ÷ search sessions.'),
   mqls: K('mqls', 'MQLs (search)', 'Holistic', 'total_mqls', 'int', 'pct', 'up', 'MQLs attributed to paid + organic search (Marketo SEM file).'),

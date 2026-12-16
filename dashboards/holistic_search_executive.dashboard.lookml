@@ -444,9 +444,9 @@
     y_axis_gridlines: false
   - name: "legend"
     type: "text"
-    body_text: "<div style=\"font-size:12px;color:#6B6B6B;padding:2px 4px\"><span style=\"color:#E4002B;font-weight:800\">━</span> This year &nbsp;&nbsp;<span style=\"color:#A7A9AC;font-weight:800\">━</span> Last year (YoY, same calendar window) &nbsp;·&nbsp; Cost metrics: lower is better (<span style=\"color:#1E7B4D\">▼ green</span> / <span style=\"color:#C8102E\">▲ red</span>)</div>"
+    body_text: "<div style=\"font-size:12px;color:#6B6B6B;padding:2px 4px\"><span style=\"color:#E4002B;font-weight:800\">━</span> This year &nbsp;&nbsp;<span style=\"color:#A7A9AC;font-weight:800\">━</span> Last year (YoY, same calendar window) &nbsp;·&nbsp; Cost metrics: lower is better (<span style=\"color:#1E7B4D\">▼ green</span> / <span style=\"color:#C8102E\">▲ red</span>)<br/><span style=\"color:#B85C1E;font-weight:700\">⚠ Amplitude changed how it counts sessions in early Sep 2026</span> (sessions −60%, engagement rate 13% → 71%): YoY for Engaged Sessions, Engagement Rate, Return Visitors, Natural Search Visits and Cost / Engaged Session is not like-for-like.</div>"
     col: 0
-    height: 2
+    height: 3
     row: 17
     title_text: ""
     width: 24
@@ -472,7 +472,7 @@
     note_display: "hover"
     note_state: "collapsed"
     note_text: "APCJ has no paid search. GSC rows are mostly 'Unassigned' upstream, so organic share metrics are global only."
-    row: 19
+    row: 20
     rows_font_size: "12"
     series_labels: {"f5_networks_holistic_search_dtable.total_engaged_sessions": "★ Engaged Sessions", "f5_networks_holistic_search_dtable.total_engaged_sessions_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_click_share": "Paid Click Share", "f5_networks_holistic_search_dtable.paid_click_share_yoy": "YoY", "f5_networks_holistic_search_dtable.organic_sov": "Organic SOV (awaiting source)", "f5_networks_holistic_search_dtable.organic_sov_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_mqls": "MQLs", "f5_networks_holistic_search_dtable.total_paid_mqls_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session": "Cost / Eng. Sess.", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_cost_per_mql": "Cost / MQL", "f5_networks_holistic_search_dtable.paid_cost_per_mql_yoy": "YoY", "f5_networks_holistic_search_dtable.total_natural_search_visits": "Natural Search Visits", "f5_networks_holistic_search_dtable.total_natural_search_visits_yoy": "YoY", "f5_networks_holistic_search_dtable.total_natural_search_wfs": "Natural Search WFS", "f5_networks_holistic_search_dtable.total_natural_search_wfs_yoy": "YoY"}
     show_row_numbers: false
@@ -488,7 +488,7 @@
     body_text: "<div style=\"display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:2px solid #0F0F10\"><span style=\"background:#E4002B;color:#fff;font-weight:800;border-radius:6px;padding:2px 9px;font-size:14px\">2</span><span style=\"font-size:20px;font-weight:800;color:#0F0F10;margin-left:10px\">Funnel Performance by Stage</span><span style=\"font-size:13px;color:#6B6B6B;margin-left:14px\">Awareness Capture → Demand Consideration → Demand Capture · Engaged Sessions = universal signal</span></div>"
     col: 0
     height: 2
-    row: 25
+    row: 26
     title_text: ""
     width: 24
   - name: "stage_awareness"
@@ -496,7 +496,7 @@
     body_text: "<div style=\"background:#2B2B2E;color:#fff;border-radius:12px;padding:10px 16px;line-height:1.35\"><div style=\"font-size:10px;letter-spacing:1.5px;opacity:.8\">STAGE 1</div><div style=\"font-size:17px;font-weight:800\">Awareness Capture</div><div style=\"font-size:11.5px;opacity:.85\">Upper-funnel search · intercept broad category searches</div></div>"
     col: 0
     height: 3
-    row: 27
+    row: 28
     title_text: ""
     width: 8
   - name: "f_es"
@@ -512,7 +512,7 @@
     custom_color: "#2B2B2E"
     custom_color_enabled: true
     height: 3
-    row: 30
+    row: 31
     show_comparison: true
     show_comparison_label: true
     show_single_value_title: true
@@ -532,7 +532,7 @@
     custom_color: "#2B2B2E"
     custom_color_enabled: true
     height: 3
-    row: 33
+    row: 34
     show_comparison: true
     show_comparison_label: true
     show_single_value_title: true
@@ -544,7 +544,7 @@
     body_text: "<div style=\"height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8px\"><span style=\"font-size:10px;font-weight:800;letter-spacing:1px;color:#6B6B6B\">ORGANIC</span><span style=\"font-size:15px;font-weight:700;color:#0F0F10\">Organic SOV</span><span style=\"font-size:11px;font-weight:700;color:#B85C1E;background:#FBEBDD;border-radius:999px;padding:3px 10px\">awaiting source</span><span style=\"font-size:11px;color:#6B6B6B\">Semrush is retired · source to be confirmed by F5</span></div>"
     col: 0
     height: 3
-    row: 36
+    row: 37
     title_text: ""
     width: 8
   - name: "stage_consideration"
@@ -552,28 +552,16 @@
     body_text: "<div style=\"background:#B85C1E;color:#fff;border-radius:12px;padding:10px 16px;line-height:1.35\"><div style=\"font-size:10px;letter-spacing:1.5px;opacity:.8\">STAGE 2</div><div style=\"font-size:17px;font-weight:800\">Demand Consideration</div><div style=\"font-size:11.5px;opacity:.85\">Mid-funnel search · engage evaluating researchers</div></div>"
     col: 8
     height: 3
-    row: 27
+    row: 28
     title_text: ""
     width: 8
   - name: "f_ksa"
-    title: "Key Site Actions (HVAs) · pending approval"
-    model: "f5networks_holistic"
-    explore: "holistic_search"
-    type: "single_value"
-    fields: ["f5_networks_holistic_search_dtable.total_key_site_actions", "f5_networks_holistic_search_dtable.total_key_site_actions_ly"]
-    listen: {"Period": "f5_networks_holistic_search_dtable.report_date", "Theater": "f5_networks_holistic_search_dtable.theater", "GTM Pillar": "f5_networks_holistic_search_dtable.gtm_pillar"}
+    type: "text"
+    body_text: "<div style=\"height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8px\"><span style=\"font-size:10px;font-weight:800;letter-spacing:1px;color:#6B6B6B\">HOLISTIC</span><span style=\"font-size:15px;font-weight:700;color:#0F0F10\">Key Site Actions (HVAs)</span><span style=\"font-size:11px;font-weight:700;color:#B85C1E;background:#FBEBDD;border-radius:999px;padding:3px 10px\">pending</span><span style=\"font-size:11px;color:#6B6B6B\">Waiting for the HVA column in the Amplitude file</span></div>"
     col: 8
-    comparison_label: "vs last year"
-    comparison_type: "change"
-    custom_color: "#B85C1E"
-    custom_color_enabled: true
     height: 3
-    row: 30
-    show_comparison: true
-    show_comparison_label: true
-    show_single_value_title: true
-    single_value_title: "Key Site Actions (HVAs) · pending approval"
-    value_format: "#,##0"
+    row: 31
+    title_text: ""
     width: 8
   - name: "f_ret"
     title: "Return Visitors"
@@ -588,7 +576,7 @@
     custom_color: "#B85C1E"
     custom_color_enabled: true
     height: 3
-    row: 33
+    row: 34
     show_comparison: true
     show_comparison_label: true
     show_single_value_title: true
@@ -608,7 +596,7 @@
     custom_color: "#B85C1E"
     custom_color_enabled: true
     height: 3
-    row: 36
+    row: 37
     show_comparison: true
     show_comparison_label: true
     show_single_value_title: true
@@ -620,7 +608,7 @@
     body_text: "<div style=\"background:#E4002B;color:#fff;border-radius:12px;padding:10px 16px;line-height:1.35\"><div style=\"font-size:10px;letter-spacing:1.5px;opacity:.8\">STAGE 3</div><div style=\"font-size:17px;font-weight:800\">Demand Capture</div><div style=\"font-size:11.5px;opacity:.85\">Lower-funnel search · capture active buyers</div></div>"
     col: 16
     height: 3
-    row: 27
+    row: 28
     title_text: ""
     width: 8
   - name: "f_mql"
@@ -636,7 +624,7 @@
     custom_color: "#E4002B"
     custom_color_enabled: true
     height: 3
-    row: 30
+    row: 31
     show_comparison: true
     show_comparison_label: true
     show_single_value_title: true
@@ -656,7 +644,7 @@
     custom_color: "#E4002B"
     custom_color_enabled: true
     height: 3
-    row: 33
+    row: 34
     show_comparison: true
     show_comparison_label: true
     show_single_value_title: true
@@ -676,7 +664,7 @@
     custom_color: "#E4002B"
     custom_color_enabled: true
     height: 3
-    row: 36
+    row: 37
     show_comparison: true
     show_comparison_label: true
     show_single_value_title: true
@@ -688,7 +676,7 @@
     body_text: "<div style=\"display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:2px solid #0F0F10\"><span style=\"background:#E4002B;color:#fff;font-weight:800;border-radius:6px;padding:2px 9px;font-size:14px\">3</span><span style=\"font-size:20px;font-weight:800;color:#0F0F10;margin-left:10px\">Page-Type Detail</span><span style=\"font-size:13px;color:#6B6B6B;margin-left:14px\">Performance by page type · click a type to filter the pages and queries below</span></div>"
     col: 0
     height: 2
-    row: 39
+    row: 40
     title_text: ""
     width: 24
   - name: "page_type"
@@ -713,7 +701,7 @@
     note_display: "hover"
     note_state: "collapsed"
     note_text: "Paid Clicks by page is estimated: Google Ads doesn't report clicks by landing page, so each keyword's clicks are split across its ad group's landing pages by their share of ad clicks (about 12% exact, 88% estimated). Organic rank is min–max, not average."
-    row: 41
+    row: 42
     rows_font_size: "12"
     series_labels: {"f5_networks_holistic_search_dtable.page_type_group": "Page Type", "f5_networks_holistic_search_dtable.total_holistic_page_clicks": "Holistic Clicks", "f5_networks_holistic_search_dtable.total_holistic_page_impressions": "Holistic Impr.", "f5_networks_holistic_search_dtable.total_paid_clicks": "Paid Clicks", "f5_networks_holistic_search_dtable.total_organic_page_clicks": "Organic Clicks", "f5_networks_holistic_search_dtable.total_organic_page_impressions": "Organic Impr.", "f5_networks_holistic_search_dtable.organic_rank_range": "Organic Rank (min–max)", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy": "YoY"}
     show_row_numbers: false
@@ -729,7 +717,7 @@
     body_text: "<div style=\"display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:2px solid #0F0F10\"><span style=\"background:#E4002B;color:#fff;font-weight:800;border-radius:6px;padding:2px 9px;font-size:14px\">4</span><span style=\"font-size:20px;font-weight:800;color:#0F0F10;margin-left:10px\">Page-Level Detail</span><span style=\"font-size:13px;color:#6B6B6B;margin-left:14px\">Landing-page performance · click a page to filter the query table below</span></div>"
     col: 0
     height: 2
-    row: 48
+    row: 49
     title_text: ""
     width: 24
   - name: "landing_pages"
@@ -756,7 +744,7 @@
     note_display: "hover"
     note_state: "collapsed"
     note_text: "Paid Clicks by page is estimated: Google Ads doesn't report clicks by landing page, so each keyword's clicks are split across its ad group's landing pages by their share of ad clicks (about 12% exact, 88% estimated). Organic rank is min–max, not average. Top 50 by holistic clicks."
-    row: 50
+    row: 51
     rows_font_size: "12"
     series_labels: {"f5_networks_holistic_search_dtable.landing_page": "Landing Page", "f5_networks_holistic_search_dtable.total_holistic_page_clicks": "Holistic Clicks", "f5_networks_holistic_search_dtable.total_holistic_page_impressions": "Holistic Impr.", "f5_networks_holistic_search_dtable.total_paid_clicks": "Paid Clicks", "f5_networks_holistic_search_dtable.total_organic_page_clicks": "Organic Clicks", "f5_networks_holistic_search_dtable.total_organic_page_impressions": "Organic Impr.", "f5_networks_holistic_search_dtable.organic_rank_range": "Organic Rank (min–max)", "f5_networks_holistic_search_dtable.total_holistic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_holistic_page_impressions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_page_impressions_yoy": "YoY"}
     show_row_numbers: false
@@ -772,7 +760,7 @@
     body_text: "<div style=\"display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:2px solid #0F0F10\"><span style=\"background:#E4002B;color:#fff;font-weight:800;border-radius:6px;padding:2px 9px;font-size:14px\">5</span><span style=\"font-size:20px;font-weight:800;color:#0F0F10;margin-left:10px\">Query-Level Detail</span><span style=\"font-size:13px;color:#6B6B6B;margin-left:14px\">Queries for the selected page · holistic, paid & organic clicks and impressions · organic rank min–max</span></div>"
     col: 0
     height: 2
-    row: 58
+    row: 59
     title_text: ""
     width: 24
   - name: "queries"
@@ -799,7 +787,7 @@
     note_display: "hover"
     note_state: "collapsed"
     note_text: "Top 100 by holistic clicks. When a landing page is selected only organic remains: Google Ads search terms carry no landing page."
-    row: 60
+    row: 61
     rows_font_size: "12"
     series_labels: {"f5_networks_holistic_search_dtable.query": "Search Query", "f5_networks_holistic_search_dtable.total_holistic_clicks": "Holistic Clicks", "f5_networks_holistic_search_dtable.total_holistic_impressions": "Holistic Impr.", "f5_networks_holistic_search_dtable.total_paid_clicks": "Paid Clicks", "f5_networks_holistic_search_dtable.total_paid_impressions": "Paid Impr.", "f5_networks_holistic_search_dtable.total_organic_clicks": "Organic Clicks", "f5_networks_holistic_search_dtable.total_organic_impressions": "Organic Impr.", "f5_networks_holistic_search_dtable.organic_rank_range": "Organic Rank (min–max)", "f5_networks_holistic_search_dtable.total_holistic_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_holistic_impressions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_impressions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_clicks_yoy": "YoY", "f5_networks_holistic_search_dtable.total_organic_impressions_yoy": "YoY"}
     show_row_numbers: false
@@ -815,7 +803,7 @@
     body_text: "<div style=\"display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:2px solid #0F0F10\"><span style=\"background:#E4002B;color:#fff;font-weight:800;border-radius:6px;padding:2px 9px;font-size:14px\">6</span><span style=\"font-size:20px;font-weight:800;color:#0F0F10;margin-left:10px\">AI / LLM Visibility</span><span style=\"font-size:13px;color:#6B6B6B;margin-left:14px\">Page-level LLM & AI-search referrals · sourced from Amplitude</span></div>"
     col: 0
     height: 2
-    row: 69
+    row: 70
     title_text: ""
     width: 24
   - name: "llm_trend"
@@ -834,7 +822,7 @@
     note_display: "hover"
     note_state: "collapsed"
     note_text: "Sessions referred by ChatGPT, Gemini, Perplexity, Copilot and AI Overviews (Amplitude channel = LLM). Proxy for citations."
-    row: 71
+    row: 72
     series_colors: {"f5_networks_holistic_search_dtable.total_llm_sessions": "#E4002B", "f5_networks_holistic_search_dtable.total_llm_sessions_ly": "#A7A9AC"}
     series_labels: {"f5_networks_holistic_search_dtable.total_llm_sessions": "This year", "f5_networks_holistic_search_dtable.total_llm_sessions_ly": "Last year"}
     series_types: {"f5_networks_holistic_search_dtable.total_llm_sessions_ly": "line"}
@@ -865,7 +853,7 @@
     hide_totals: false
     limit_displayed_rows: false
     minimum_column_width: 70
-    row: 71
+    row: 72
     rows_font_size: "12"
     series_labels: {"f5_networks_holistic_search_dtable.landing_page": "Page", "f5_networks_holistic_search_dtable.total_llm_sessions": "LLM Sessions", "f5_networks_holistic_search_dtable.total_llm_sessions_yoy": "YoY", "f5_networks_holistic_search_dtable.total_llm_engaged_sessions": "Engaged"}
     show_row_numbers: false
@@ -881,7 +869,7 @@
     body_text: "<div style=\"display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:2px solid #0F0F10\"><span style=\"background:#E4002B;color:#fff;font-weight:800;border-radius:6px;padding:2px 9px;font-size:14px\">7</span><span style=\"font-size:20px;font-weight:800;color:#0F0F10;margin-left:10px\">Glossary & Definitions</span><span style=\"font-size:13px;color:#6B6B6B;margin-left:14px\">KPI framework, metric definitions & labeling convention</span></div>"
     col: 0
     height: 2
-    row: 78
+    row: 79
     title_text: ""
     width: 24
   - name: "glossary_convention"
@@ -889,7 +877,7 @@
     body_text: "<div style=\"background:#F4F4F4;border-left:4px solid #E4002B;border-radius:8px;padding:10px 14px;font-size:13px\"><b>Labeling convention:</b> metrics tagged <b>Paid</b> (SEM) or <b>Organic</b> (SEO) are channel-specific; everything else is <b>Holistic</b> (paid + organic) by default. Cost metrics are \"lower is better\", so their YoY colors are reversed (decrease = green, increase = red).</div>"
     col: 0
     height: 2
-    row: 80
+    row: 81
     title_text: ""
     width: 24
   - name: "glossary_framework"
@@ -897,7 +885,7 @@
     body_text: "<table style=\"width:100%;border-collapse:collapse;font-size:13px\"><tr><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#0F0F10;color:#fff;font-weight:700;vertical-align:top\">KPI FRAMEWORK</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#2B2B2E;color:#fff;font-weight:700;vertical-align:top\">STAGE 1</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#B85C1E;color:#fff;font-weight:700;vertical-align:top\">STAGE 2</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#E4002B;color:#fff;font-weight:700;vertical-align:top\">STAGE 3</td></tr><tr><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#F4F4F4;color:#0F0F10;font-weight:700;vertical-align:top\">FUNNEL STAGE</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\"><b>Awareness Capture</b><br/><span style='color:#6B6B6B'>Upper-funnel search</span></td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\"><b>Demand Consideration</b><br/><span style='color:#6B6B6B'>Mid-funnel search</span></td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\"><b>Demand Capture</b><br/><span style='color:#6B6B6B'>Lower-funnel search</span></td></tr><tr><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#F4F4F4;color:#0F0F10;font-weight:700;vertical-align:top\">CHANNEL ROLE</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">Intercept broad category searches before vendor criteria are set.</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">Engage evaluating researchers with educational &amp; comparative content.</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">Capture active buyers evaluating specific solutions.</td></tr><tr><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#F4F4F4;color:#0F0F10;font-weight:700;vertical-align:top\">QUALITY / OPTIMIZATION SIGNAL</td><td colspan=\"3\" style=\"padding:10px;text-align:center;background:#FDECEF;color:#E4002B;font-weight:800;letter-spacing:1px;border-bottom:1px solid #E3E3E3\">★ ENGAGED SESSIONS</td></tr><tr><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#F4F4F4;color:#0F0F10;font-weight:700;vertical-align:top\">SECONDARY KPIs</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">• Paid Click Share<br/>• Organic SOV</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">• Key Site Actions (HVAs)</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">• MQLs &amp; Pipeline</td></tr><tr><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#F4F4F4;color:#0F0F10;font-weight:700;vertical-align:top\">STRATEGIC OUTCOME</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">Maximize share of voice among actively engaged searchers.</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">Scale engaged sessions to deepen consideration &amp; drive key site actions.</td><td style=\"padding:8px 10px;border-bottom:1px solid #E3E3E3;background:#fff;color:#0F0F10;vertical-align:top\">Convert engaged sessions into qualified lead capture &amp; pipeline.</td></tr></table><div style=\"margin-top:8px;background:#EEF6EE;border-left:4px solid #1E7B4D;padding:8px 12px;font-size:12px;border-radius:6px\"><b>Framework benefit:</b> standardizes intent measurement across channels while allowing optimizations toward the secondary metrics tailored to each funnel stage.</div>"
     col: 0
     height: 10
-    row: 82
+    row: 83
     title_text: ""
     width: 24
   - name: "glossary_defs_1"
@@ -905,7 +893,7 @@
     body_text: "<div style=\"font-size:13px\"><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDECEF;color:#E4002B;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">HOLISTIC</span> <b style=\"color:#0F0F10\">Engaged Sessions</b><div style=\"color:#6B6B6B;margin-top:3px\">North-star signal. A session with meaningful engagement (≥10s active, ≥2 pageviews, or a key event), measured once across paid + organic (Amplitude). Definition pending F5's final spec.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Paid Click Share</b><div style=\"color:#6B6B6B;margin-top:3px\">Share of available paid clicks F5 captured for its keyword set (Google Ads). Paid counterpart to organic Share of Voice.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Share of Voice (SOV)</b><div style=\"color:#6B6B6B;margin-top:3px\">F5's share of organic search visibility for the tracked keyword set. Organic counterpart to Paid Click Share. Awaiting source: Semrush is retired and F5 is confirming the new source.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">MQLs</b><div style=\"color:#6B6B6B;margin-top:3px\">Marketing Qualified Leads attributed to paid search (Marketo SEM file).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Cost / Engaged Session</b><div style=\"color:#6B6B6B;margin-top:3px\">Paid spend ÷ paid engaged sessions. Primary efficiency benchmark (lower is better).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#E7F0FA;color:#0E6EB8;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">PAID</span> <b style=\"color:#0F0F10\">Cost / MQL</b><div style=\"color:#6B6B6B;margin-top:3px\">Paid spend ÷ paid MQLs. Secondary efficiency benchmark (lower is better).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Natural Search Visits</b><div style=\"color:#6B6B6B;margin-top:3px\">Organic (SEO) sessions from search engines (Amplitude).</div></div></div>"
     col: 0
     height: 13
-    row: 92
+    row: 93
     title_text: ""
     width: 12
   - name: "glossary_defs_2"
@@ -913,7 +901,7 @@
     body_text: "<div style=\"font-size:13px\"><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Natural Search WFS</b><div style=\"color:#6B6B6B;margin-top:3px\">Web form submits from organic search traffic (Amplitude).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Organic Impressions</b><div style=\"color:#6B6B6B;margin-top:3px\">Times F5 appeared in organic SERPs (Google Search Console).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDECEF;color:#E4002B;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">HOLISTIC</span> <b style=\"color:#0F0F10\">Key Site Actions (HVAs)</b><div style=\"color:#6B6B6B;margin-top:3px\">High-value on-site actions (doc views, demo requests, tool usage). Framework pending F5 approval.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDECEF;color:#E4002B;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">HOLISTIC</span> <b style=\"color:#0F0F10\">Pipeline</b><div style=\"color:#6B6B6B;margin-top:3px\">Sales pipeline influenced by search (Marketo SEM file).</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDF1E4;color:#B85C1E;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">ORGANIC</span> <b style=\"color:#0F0F10\">Organic Rank (min–max)</b><div style=\"color:#6B6B6B;margin-top:3px\">Range of organic ranking positions a page / query holds, shown as min–max (not average), since a query can rank across multiple pages.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#FDECEF;color:#E4002B;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">HOLISTIC</span> <b style=\"color:#0F0F10\">Holistic (Clicks / Impr.)</b><div style=\"color:#6B6B6B;margin-top:3px\">Paid + organic, summed for like-for-like comparison.</div></div><div style=\"padding:8px 4px;border-bottom:1px solid #E3E3E3\"><span style=\"background:#EFEAF7;color:#5B3FA0;font-size:10px;font-weight:800;letter-spacing:.8px;border-radius:4px;padding:2px 6px\">AI</span> <b style=\"color:#0F0F10\">LLM / AI Referrals</b><div style=\"color:#6B6B6B;margin-top:3px\">Sessions referred by LLM and AI-search surfaces (Amplitude channel = LLM). Proxy for page-level citations.</div></div></div>"
     col: 12
     height: 13
-    row: 92
+    row: 93
     title_text: ""
     width: 12
   - name: "footer"
@@ -921,7 +909,7 @@
     body_text: "<div style=\"text-align:center;color:#6B6B6B;font-size:11px;padding:6px\">Holistic Search Executive Dashboard · F5 × DEPT · built from wireframe v5 · Sources: Google Ads, Google Search Console, Amplitude, Marketo SEM file</div>"
     col: 0
     height: 2
-    row: 105
+    row: 106
     title_text: ""
     width: 24
   filters:

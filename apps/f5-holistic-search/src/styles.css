@@ -215,3 +215,8 @@ table.t td.muted { color: var(--mut); }
 .pager button:hover:not([disabled]) { border-color: var(--accent); color: var(--accent); }
 .pager button[disabled] { opacity: .4; cursor: default; }
 .pager .pnum { font-weight: 600; color: var(--ink); }
+
+/* Amplitude session-definition break (Sep 2026) */
+.brk { color: #B85C1E; font-size: 12px; margin-left: 4px; cursor: help; }
+.brk-banner { background: #FBEBDD; border: 1px solid #F2C9A5; color: #6B3A12; border-radius: 12px; padding: 10px 14px; font-size: 12.5px; line-height: 1.45; margin-bottom: 16px; }
+.f5.dark .brk-banner { background: #2A1C10; border-color: #5A3A1E; color: #F2C9A5; }

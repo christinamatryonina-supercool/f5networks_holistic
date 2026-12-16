@@ -121,15 +121,15 @@ K = [
 AWAITING = {"sov"}   # Semrush retired; F5 to confirm the new SOV source
 
 
-def awaiting_card(name, title, tag, r, c, w, h):
+def awaiting_card(name, title, tag, r, c, w, h, pill="awaiting source", note="Semrush is retired · source to be confirmed by F5"):
     text(name,
          f'<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;'
          f'text-align:center;gap:6px;padding:8px">'
          f'<span style="font-size:10px;font-weight:800;letter-spacing:1px;color:{GREY}">{tag.upper()}</span>'
          f'<span style="font-size:15px;font-weight:700;color:{INK}">{title}</span>'
          f'<span style="font-size:11px;font-weight:700;color:#B85C1E;background:#FBEBDD;border-radius:999px;padding:3px 10px">'
-         f'awaiting source</span>'
-         f'<span style="font-size:11px;color:{GREY}">Semrush is retired · source to be confirmed by F5</span></div>',
+         f'{pill}</span>'
+         f'<span style="font-size:11px;color:{GREY}">{note}</span></div>',
          r, c, w, h)
 
 
@@ -147,9 +147,12 @@ text("legend",
      f'<div style="font-size:12px;color:{GREY};padding:2px 4px">'
      f'<span style="color:{RED};font-weight:800">━</span> This year &nbsp;&nbsp;'
      f'<span style="color:{LY};font-weight:800">━</span> Last year (YoY, same calendar window) &nbsp;·&nbsp; '
-     f'Cost metrics: lower is better (<span style="color:#1E7B4D">▼ green</span> / <span style="color:#C8102E">▲ red</span>)</div>',
-     row, 0, 24, 2)
-row += 2
+     f'Cost metrics: lower is better (<span style="color:#1E7B4D">▼ green</span> / <span style="color:#C8102E">▲ red</span>)'
+     f'<br/><span style="color:#B85C1E;font-weight:700">⚠ Amplitude changed how it counts sessions in early Sep 2026</span> '
+     f'(sessions −60%, engagement rate 13% → 71%): YoY for Engaged Sessions, Engagement Rate, Return Visitors, '
+     f'Natural Search Visits and Cost / Engaged Session is not like-for-like.</div>',
+     row, 0, 24, 3)
+row += 3
 
 el(name="by_theater", title="General performance by theater", model=MODEL, explore=EXPLORE, **GRID,
    fields=[f("theater"), f("total_engaged_sessions"), f("total_engaged_sessions_yoy"), f("paid_click_share"), f("paid_click_share_yoy"),
@@ -197,6 +200,10 @@ for s, (key, name, sub, tiles) in enumerate(stages):
     for t, (tk, title, cy, cmp_, fmt, pts) in enumerate(tiles):
         if tk == "f_sov":
             awaiting_card(tk, title, "Organic", row + 3 + t * 3, c, 8, 3)
+            continue
+        if tk == "f_ksa":
+            awaiting_card(tk, "Key Site Actions (HVAs)", "Holistic", row + 3 + t * 3, c, 8, 3,
+                          pill="pending", note="Waiting for the HVA column in the Amplitude file")
             continue
         el(name=tk, title=title, model=MODEL, explore=EXPLORE, type="single_value", fields=[f(cy), f(cmp_)],
            listen=LISTEN, show_single_value_title=True, single_value_title=title, value_format=fmt,

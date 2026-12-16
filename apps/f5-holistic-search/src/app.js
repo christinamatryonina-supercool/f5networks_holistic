@@ -2,7 +2,7 @@
 import css from './styles.css';
 import logoSvg from '../../../assets/f5-logo.svg';
 import {
-  f, PERIODS, COMPARES, RETIRED_SOURCES, THEATERS, GTM, KPIS, LENSES, STAGES, PAGE_COLS, QUERY_COLS, RANK, GLOSSARY,
+  f, PERIODS, COMPARES, RETIRED_SOURCES, AMP_BREAK, AMP_BREAK_KPIS, THEATERS, GTM, KPIS, LENSES, STAGES, PAGE_COLS, QUERY_COLS, RANK, GLOSSARY,
 } from './model.js';
 import { fmt, fmtDelta, tone, arrow, esc, shortDate, longDate, isNum } from './format.js';
 import { sparkline, trendChart, columnChart } from './charts.js';
@@ -89,6 +89,16 @@ export function createApp(root, api, host = {}) {
   const rangeExpr = ([s, e]) => `${iso(s)} to ${iso(e + DAY)}`; // Looker's "to" is exclusive
   const rangeText = ([s, e]) => `${shortDate(iso(s))} – ${longDate(iso(e))}`;
   const prior = () => state.compare !== 'ly';
+  // True when this period or its comparison window reaches back before the Amplitude change.
+  const crossesBreak = () => {
+    const b = Date.parse(`${AMP_BREAK}T00:00:00Z`);
+    const [s, e] = curRange();
+    const ps = prior() ? prevRange()[0] : addMonths(s, -12);
+    return e >= b && (s < b || ps < b);
+  };
+  const brk = (key) => AMP_BREAK_KPIS.includes(key) && crossesBreak();
+  const BRK_TIP = 'Amplitude changed how it counts sessions in early Sep 2026, so this comparison is not like-for-like.';
+  const brkMark = (key) => (brk(key) ? `<span class="brk" title="${BRK_TIP}">⚠</span>` : '');
 
   // ------------------------------------------------------------------ queries
   const baseFilters = ({ theater = true } = {}) => {
@@ -218,7 +228,7 @@ export function createApp(root, api, host = {}) {
   const info = (t) => `<span class="info" data-tip="${esc(t)}">i</span>`;
   const skel = (h = 120) => `<div class="skel" style="height:${h}px"></div>`;
   const errBox = (k) => (state.errors[k] ? `<div class="err">Could not load: ${esc(state.errors[k])}</div>` : '');
-  const awaitingPill = '<span class="pending">awaiting source</span>';
+  const pillOf = (k) => `<span class="pending">${esc(k.pill || 'awaiting source')}</span>`;
   const vsText = () => (prior() ? `vs ${rangeText(prevRange())}` : 'vs same days last year');
 
   function kpiCard(key, k0, trendRows) {
@@ -228,17 +238,17 @@ export function createApp(root, api, host = {}) {
     const ly = trendRows ? trendRows.map((x) => x[k.ly]) : [];
     if (k.awaiting) {
       return `<div class="card kpi" title="${esc(k.desc)}">
-        <div class="top">${tag(k.tag)}${awaitingPill}${info(k.desc)}</div>
+        <div class="top">${tag(k.tag)}${pillOf(k)}${info(k.desc)}</div>
         <div class="name">${k.label}</div>
         <div class="val" style="color:var(--mut)">—</div>
-        <div class="meta">Source to be confirmed by F5</div>
-        <div class="spark-empty">awaiting source</div></div>`;
+        <div class="meta">${esc(k.note || 'Source to be confirmed by F5')}</div>
+        <div class="spark-empty">${esc(k.pill || 'awaiting source')}</div></div>`;
     }
     return `<div class="card kpi ${k.star ? 'star' : ''} ${state.focus === key ? 'sel' : ''}" data-act="focus" data-v="${key}">
       <div class="top">${tag(k.tag)}${k.pending ? '<span class="pending">pending approval</span>' : ''}${info(k.desc)}</div>
       <div class="name">${k.star ? '★ ' : ''}${k.label}</div>
       <div class="val">${k0 ? fmt(r[k.cy], k.fmt) : '<span class="skel" style="display:inline-block;width:110px;height:28px"></span>'}</div>
-      <div class="meta">${k0 ? `${chip(k, r[k.yoy])}<span>${cmp().abbr} ${fmt(r[k.ly], k.fmt)}</span>` : ''}</div>
+      <div class="meta">${k0 ? `${chip(k, r[k.yoy])}${brkMark(key)}<span>${cmp().abbr} ${fmt(r[k.ly], k.fmt)}</span>` : ''}</div>
       ${trendRows === undefined ? '' : trendRows ? sparkline(cy, ly, { id: key }) : '<div class="skel" style="height:46px"></div>'}
     </div>`;
   }
@@ -248,14 +258,14 @@ export function createApp(root, api, host = {}) {
     const out = [];
     const c = cmp();
     const core = LENSES.holistic.cards.map((key) => ({ key, k: KPIS[key], v: Number(r[KPIS[key].yoy]) }))
-      .filter((x) => !x.k.awaiting && isNum(r[x.k.yoy]) && x.k.kind === 'pct');
+      .filter((x) => !x.k.awaiting && !brk(x.key) && isNum(r[x.k.yoy]) && x.k.kind === 'pct');
     const scored = core.map((x) => ({ ...x, t: tone(x.v, x.k.good, x.k.kind), mag: Math.abs(x.v) })).sort((a, b) => b.mag - a.mag);
     const best = scored.find((x) => x.t === 'good');
     const worst = scored.find((x) => x.t === 'bad');
     if (best) out.push({ c: 'good', i: '▲', t: `${best.k.label} ${fmtDelta(best.v, 'pct')} vs ${c.long}`, d: `${fmt(r[best.k.cy], best.k.fmt)} this period against ${fmt(r[best.k.ly], best.k.fmt)} in the same days of the ${c.long}.` });
     if (worst) out.push({ c: 'bad', i: '▼', t: `${worst.k.label} ${fmtDelta(worst.v, 'pct')} vs ${c.long}`, d: `${fmt(r[worst.k.cy], worst.k.fmt)} vs ${fmt(r[worst.k.ly], worst.k.fmt)}. ${worst.k.good === 'down' ? 'Cost is up: lower is better here.' : 'Worth a look in Pages & Queries.'}` });
     const es = Number(r[KPIS.es.yoy]), cost = Number(r[KPIS.spend.yoy]);
-    if (isNum(r[KPIS.es.yoy]) && isNum(r[KPIS.spend.yoy])) {
+    if (!brk('es') && isNum(r[KPIS.es.yoy]) && isNum(r[KPIS.spend.yoy])) {
       const lev = es - cost;
       out.push({ c: lev >= 0 ? 'good' : 'bad', i: '⚖', t: lev >= 0 ? 'Engagement is outgrowing spend' : 'Spend is outgrowing engagement',
         d: `Paid spend ${fmtDelta(cost, 'pct')} while holistic engaged sessions moved ${fmtDelta(es, 'pct')} (${c.short}).` });
@@ -337,10 +347,10 @@ export function createApp(root, api, host = {}) {
     const north = `<div class="card north">
       <div class="card-head" style="margin:0"><div><div class="label">${fk.key === 'es' ? '★ North Star · ' : ''}${fk.tag} · ${esc(period().label)}</div>
         <div class="big">${kr ? fmt(kr[fk.cy], fk.fmt) : '…'}</div>
-        <div class="vs">${kr ? `${chip(fk, kr[fk.yoy])} &nbsp;vs ${fmt(kr[fk.ly], fk.fmt)} ${c.long} · ${esc(fk.label)}` : ''}</div></div>
+        <div class="vs">${kr ? `${chip(fk, kr[fk.yoy])}${brkMark(fk.key)} &nbsp;vs ${fmt(kr[fk.ly], fk.fmt)} ${c.long} · ${esc(fk.label)}` : ''}</div></div>
         <div class="end legend" style="color:#BDBDC2"><span><i class="cy"></i>This period</span><span><i class="ly"></i>${c.legend}</span></div></div>
       ${tr ? trendChart(tr, { labels: lab, cy: fk.cy, ly: fk.ly, kind: fk.fmt }) : skel(220)}
-      <div class="pills">${['er', 'sess', 'mqls', 'pipe'].map((k) => `<div class="pill"><div class="k">${KPIS[k].label}</div><div class="v">${kr ? fmt(kr[KPIS[k].cy], KPIS[k].fmt) : '…'} ${kr ? `<span style="font-size:11px">${chip(KPIS[k], kr[KPIS[k].yoy])}</span>` : ''}</div></div>`).join('')}</div>
+      <div class="pills">${['er', 'sess', 'mqls', 'pipe'].map((k) => `<div class="pill"><div class="k">${KPIS[k].label}</div><div class="v">${kr ? fmt(kr[KPIS[k].cy], KPIS[k].fmt) : '…'} ${kr ? `<span style="font-size:11px">${chip(KPIS[k], kr[KPIS[k].yoy])}${brkMark(k)}</span>` : ''}</div></div>`).join('')}</div>
     </div>`;
     const ins = `<div class="card"><div class="card-head"><div><h3>What moved</h3><div class="hint">Auto-generated: this period ${esc(vsText())}</div></div></div>
       <div class="insights">${insights(kr, rows('pageTypes'))}</div></div>`;
@@ -348,11 +358,11 @@ export function createApp(root, api, host = {}) {
     const th = rows('theater');
     const tcols = ['es', 'cs', 'sov', 'mql', 'cpes', 'cpmql', 'nsv', 'nswfs'].map((k) => KPIS[k]);
     const cell = (k, r) => {
-      if (k.awaiting) return '<td class="muted" title="Awaiting source">—</td><td></td>';
+      if (k.awaiting) return `<td class="muted" title="${esc(k.pill || 'awaiting source')}">—</td><td></td>`;
       const t = tone(r[k.yoy], k.good, k.kind);
       return `<td>${fmt(r[k.cy], k.fmt)}</td><td class="${t === 'good' ? 'heat-good' : t === 'bad' ? 'heat-bad' : ''}"><span class="y ${t}">${isNum(r[k.yoy]) ? `${arrow(r[k.yoy])} ${fmtDelta(r[k.yoy], k.kind)}` : '–'}</span></td>`;
     };
-    const theaterTbl = th ? `<div class="tbl-wrap"><table class="t"><thead><tr><th>Theater</th>${tcols.map((k) => `<th>${k.key === 'es' ? '★ ' : ''}${k.label}${k.awaiting ? ' (awaiting source)' : ''}</th><th>${c.short}</th>`).join('')}</tr></thead><tbody>
+    const theaterTbl = th ? `<div class="tbl-wrap"><table class="t"><thead><tr><th>Theater</th>${tcols.map((k) => `<th>${k.key === 'es' ? '★ ' : ''}${k.label}${k.awaiting ? ` (${esc(k.pill || 'awaiting source')})` : ''}</th><th>${c.short}${brkMark(k.key)}</th>`).join('')}</tr></thead><tbody>
       ${th.map((r) => { const name = r[f('theater')] || '(none)'; const on = state.theaters.includes(name);
         return `<tr class="click ${on ? 'sel' : ''}" data-act="theater" data-v="${esc(name)}"><td>${esc(name)}${name === 'APCJ' ? ' <span class="pending" title="APCJ has no paid search">no paid</span>' : ''}</td>
         ${tcols.map((k) => cell(k, r)).join('')}</tr>`; }).join('')}
@@ -376,10 +386,10 @@ export function createApp(root, api, host = {}) {
     const line = (key) => {
       const k = KPIS[key];
       if (k.awaiting) {
-        return `<div class="metric-line"><div><div class="mn">${k.label} ${awaitingPill}</div><div class="hint" style="margin-top:4px">Source to be confirmed by F5</div></div><div class="mv" style="color:var(--mut)">—</div></div>`;
+        return `<div class="metric-line"><div><div class="mn">${k.label} ${pillOf(k)}</div><div class="hint" style="margin-top:4px">${esc(k.note || 'Source to be confirmed by F5')}</div></div><div class="mv" style="color:var(--mut)">—</div></div>`;
       }
       return `<div class="metric-line"><div><div class="mn">${k.star ? '★ ' : ''}${k.label} ${k.pending ? '<span class="pending">pending</span>' : ''}</div>
-        <div style="margin-top:4px">${kr ? chip(k, kr[k.yoy]) : ''}</div></div>
+        <div style="margin-top:4px">${kr ? chip(k, kr[k.yoy]) + brkMark(key) : ''}</div></div>
         <div style="width:110px">${tr ? sparkline(tr.map((x) => x[k.cy]), tr.map((x) => x[k.ly]), { w: 110, h: 34, id: `f${key}` }) : ''}</div>
         <div class="mv">${kr ? fmt(kr[k.cy], k.fmt) : '…'}</div></div>`;
     };
@@ -507,7 +517,7 @@ export function createApp(root, api, host = {}) {
         <div class="grp" style="margin-left:auto"><label>Lens</label><div class="seg lens">
           ${Object.entries(LENSES).map(([k, v]) => `<button class="${state.lens === k ? 'on' : ''}" data-act="lens" data-v="${k}">${v.label}</button>`).join('')}</div></div>
       </div>
-      <main class="page">${body}
+      <main class="page">${through() && crossesBreak() ? `<div class="brk-banner"><b>⚠ Not like-for-like:</b> Amplitude changed how it counts sessions in early September 2026 (sessions −60%, engagement rate 13% → 71%). Comparisons marked ⚠ (Engaged Sessions, Sessions, Engagement Rate, Return Visitors, Natural Search Visits, Cost / Engaged Session) reach back before that change. For a fair read, use a period and comparison from October 2026 on, e.g. Last 28 days vs previous month.</div>` : ''}${body}
         <div class="foot">F5 Holistic Search Pulse · ${esc(p.label)} · ${esc(cmp().label)} · Google Ads · Search Console · Amplitude · Marketo SEM · built by DEPT</div></main>`;
     if (searching) {
       const s = el.querySelector('[data-act="search"]');
