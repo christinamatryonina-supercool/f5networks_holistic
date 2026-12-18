@@ -496,7 +496,7 @@ export function createApp(root, api, host = {}) {
     el.innerHTML = `
       <header class="hero">
         <div class="brand"><div class="logo">${logo}</div>
-          <div><div class="sub">Paid + Organic · North Star: <b>★ Engaged Sessions</b> · F5 × DEPT</div></div>
+          <div><h1>Holistic Search Pulse</h1><div class="sub">Paid + Organic · North Star: <b>★ Engaged Sessions</b> · F5 × DEPT</div></div>
           <div class="hero-right">
             <span class="fresh"><i></i>${th ? `Data through ${longDate(th)}` : 'Loading…'}</span>
             <button class="icon-btn" data-act="refresh" title="Re-run queries">↻</button>
