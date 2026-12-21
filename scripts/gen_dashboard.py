@@ -148,8 +148,8 @@ text("legend",
      f'<span style="color:{RED};font-weight:800">━</span> This year &nbsp;&nbsp;'
      f'<span style="color:{LY};font-weight:800">━</span> Last year (YoY, same calendar window) &nbsp;·&nbsp; '
      f'Cost metrics: lower is better (<span style="color:#1E7B4D">▼ green</span> / <span style="color:#C8102E">▲ red</span>)'
-     f'<br/><span style="color:#B85C1E;font-weight:700">⚠ Amplitude changed how it counts sessions in early Sep 2026</span> '
-     f'(sessions −60%, engagement rate 13% → 71%): YoY for Engaged Sessions, Engagement Rate, Return Visitors, '
+     f'<br/><span style="color:#B85C1E;font-weight:700">⚠ Adobe → Amplitude move on Sep 7, 2026</span> '
+     f'(engagement rate 13% → 71%): YoY for Engaged Sessions, Engagement Rate, Return Visitors, '
      f'Natural Search Visits and Cost / Engaged Session is not like-for-like.</div>',
      row, 0, 24, 3)
 row += 3
@@ -325,7 +325,7 @@ text("glossary_framework", tbl, row, 0, 24, 10)
 row += 10
 
 DEFS = [
-    ("Holistic", "Engaged Sessions", "North-star signal. A session with meaningful engagement (≥10s active, ≥2 pageviews, or a key event), measured once across paid + organic (Amplitude). Definition pending F5's final spec."),
+    ("Holistic", "Engaged Sessions", "North-star signal. A search session with 3+ page views, 60+ seconds, or a visit to a trial / demo page (F5 definition), measured once across paid + organic (Amplitude). Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline."),
     ("Paid", "Paid Click Share", "Share of available paid clicks F5 captured for its keyword set (Google Ads). Paid counterpart to organic Share of Voice."),
     ("Organic", "Share of Voice (SOV)", "F5's share of organic search visibility for the tracked keyword set. Organic counterpart to Paid Click Share. Awaiting source: Semrush is retired and F5 is confirming the new source."),
     ("Paid", "MQLs", "Marketing Qualified Leads attributed to paid search (Marketo SEM file)."),

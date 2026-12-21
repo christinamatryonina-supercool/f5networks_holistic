@@ -29,7 +29,7 @@ COND = {
 # key, label, column, condition, group, format, polarity(up/down/none), hidden, description
 SUMS = [
     ("engaged_sessions", "★ Engaged Sessions", "ENGAGED_SESSIONS", "amp_search", "1 · Holistic", "decimal_0", "up", False,
-     "North-star signal. Amplitude engaged sessions from search (paid + organic), measured once across both channels."),
+     "North-star signal. Amplitude engaged sessions from search (paid + organic): 3+ page views, 60+ seconds, or a visit to a trial / demo page. Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline."),
     ("search_sessions", "Search Sessions", "SESSIONS", "amp_search", "1 · Holistic", "decimal_0", "up", False, "Amplitude sessions from paid + organic search."),
     ("web_form_submits", "Web Form Submits", "WEB_FORM_SUBMITS", "amp_search", "1 · Holistic", "decimal_0", "up", False, "Web form submits from paid + organic search sessions (Amplitude)."),
     ("returning_visitors", "Return Visitors", "RETURNING_VISITORS", "amp_search", "1 · Holistic", "decimal_0", "up", False, "Returning visitors from paid + organic search (Amplitude)."),
@@ -84,7 +84,7 @@ RATIOS = [
     ("organic_ctr", "Organic · CTR", "organic_page_clicks", "organic_page_impressions", "3 · Organic (SEO)", "percent_2", "up", "pts", "Organic clicks ÷ impressions (page grain)."),
     ("organic_avg_position", "Organic · Avg. Position", "organic_pos_x_impr", "organic_impressions", "3 · Organic (SEO)", "decimal_1", "down", "diff",
      "Impression-weighted average organic ranking position (lower is better)."),
-    ("engagement_rate", "Engagement Rate", "engaged_sessions", "search_sessions", "1 · Holistic", "percent_1", "up", "pts", "Engaged sessions ÷ search sessions."),
+    ("engagement_rate", "Engagement Rate", "engaged_sessions", "search_sessions", "1 · Holistic", "percent_1", "up", "pts", "Engaged sessions ÷ search sessions. Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline."),
     ("mql_rate", "MQL Rate (per engaged session)", "mqls", "engaged_sessions", "1 · Holistic", "percent_2", "up", "pts", "MQLs ÷ engaged sessions."),
 ]
 

@@ -97,7 +97,7 @@ export function createApp(root, api, host = {}) {
     return e >= b && (s < b || ps < b);
   };
   const brk = (key) => AMP_BREAK_KPIS.includes(key) && crossesBreak();
-  const BRK_TIP = 'Amplitude changed how it counts sessions in early Sep 2026, so this comparison is not like-for-like.';
+  const BRK_TIP = 'F5 moved from Adobe to Amplitude on Sep 7, 2026, so this comparison is not like-for-like.';
   const brkMark = (key) => (brk(key) ? `<span class="brk" title="${BRK_TIP}">⚠</span>` : '');
 
   // ------------------------------------------------------------------ queries
@@ -517,7 +517,7 @@ export function createApp(root, api, host = {}) {
         <div class="grp" style="margin-left:auto"><label>Lens</label><div class="seg lens">
           ${Object.entries(LENSES).map(([k, v]) => `<button class="${state.lens === k ? 'on' : ''}" data-act="lens" data-v="${k}">${v.label}</button>`).join('')}</div></div>
       </div>
-      <main class="page">${through() && crossesBreak() ? `<div class="brk-banner"><b>⚠ Not like-for-like:</b> Amplitude changed how it counts sessions in early September 2026 (sessions −60%, engagement rate 13% → 71%). Comparisons marked ⚠ (Engaged Sessions, Sessions, Engagement Rate, Return Visitors, Natural Search Visits, Cost / Engaged Session) reach back before that change. For a fair read, use a period and comparison from October 2026 on, e.g. Last 28 days vs previous month.</div>` : ''}${body}
+      <main class="page">${through() && crossesBreak() ? `<div class="brk-banner"><b>⚠ Not like-for-like:</b> F5 moved web analytics from Adobe to Amplitude on September 7, 2026. The engaged-session rule is the same, but one-page visits can now be timed, cookie decliners drop out of Organic / Paid and display traffic fell away (engagement rate 13% → 71%). F5 advises treating Sep 7 as a new baseline. Comparisons marked ⚠ (Engaged Sessions, Sessions, Engagement Rate, Return Visitors, Natural Search Visits, Cost / Engaged Session) reach back before that change. For a fair read, compare periods after Sep 7 (e.g. Last 28 days vs previous month), or use page views and form fills for YoY.</div>` : ''}${body}
         <div class="foot">F5 Holistic Search Pulse · ${esc(p.label)} · ${esc(cmp().label)} · Google Ads · Search Console · Amplitude · Marketo SEM · built by DEPT</div></main>`;
     if (searching) {
       const s = el.querySelector('[data-act="search"]');

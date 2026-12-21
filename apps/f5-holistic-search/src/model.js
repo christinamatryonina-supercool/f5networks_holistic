@@ -26,9 +26,10 @@ export const COMPARES = [
   { key: 'pw', label: 'Same days previous week', short: 'WoW', abbr: 'PW', long: 'previous week', legend: 'Previous week', days: 7 },
 ];
 
-// Amplitude changed how it counts sessions / engaged sessions in early Sep 2026 (sessions -60%,
+// Sep 7, 2026: F5 moved from Adobe to Amplitude. Same engaged-session rule, but one-page visits can now be timed,
+// cookie decliners drop out of Organic / Paid, and display traffic fell away (sessions -60%,
 // engagement rate 13% -> 71%). Comparisons that reach back before this date are not like-for-like.
-export const AMP_BREAK = '2026-09-01';
+export const AMP_BREAK = '2026-09-07';
 export const AMP_BREAK_KPIS = ['es', 'er', 'sess', 'nsv', 'ret', 'cpes', 'llme'];
 
 // Sources no longer used by F5 reporting: hidden from Data health.
@@ -47,7 +48,7 @@ const K = (key, label, tag, base, fmt, kind, good, desc, opts = {}) => ({
 
 export const KPIS = {
   es: K('es', 'Engaged Sessions', 'Holistic', 'total_engaged_sessions', 'compact', 'pct', 'up',
-    'North-star signal: Amplitude engaged sessions from paid + organic search, measured once across both channels.', { star: true }),
+    'North-star signal: Amplitude engaged sessions from paid + organic search (3+ page views, 60+ seconds, or a visit to a trial / demo page). Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline.', { star: true }),
   cs: K('cs', 'Paid Click Share', 'Paid', 'paid_click_share', 'pct1', 'pts', 'up',
     'Share of available paid clicks F5 captured for its keyword set (Google Ads). Paid counterpart to organic Share of Voice.'),
   sov: K('sov', 'Share of Voice', 'Organic', 'organic_sov', 'pct2', 'pts', 'up',
@@ -124,7 +125,7 @@ export const QUERY_COLS = [
 export const RANK = f('organic_rank_range');
 
 export const GLOSSARY = [
-  ['Holistic', 'Engaged Sessions', 'North-star signal. A session with meaningful engagement (≥10s active, ≥2 pageviews, or a key event), measured once across paid + organic. Definition pending F5\'s final spec.'],
+  ['Holistic', 'Engaged Sessions', 'North-star signal. A search session with 3+ page views, 60+ seconds, or a visit to a trial / demo page (F5 definition), measured once across paid + organic. Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline.'],
   ['Paid', 'Paid Click Share', 'Share of available paid clicks F5 captured for its keyword set (SEM). Paid counterpart to organic Share of Voice.'],
   ['Organic', 'Share of Voice (SOV)', 'F5\'s share of total organic search visibility for a target keyword set (SEO). Organic counterpart to Paid Click Share. Awaiting source: to be confirmed by F5.'],
   ['Paid', 'MQLs', 'Marketing Qualified Leads attributed to paid search (SEM).'],

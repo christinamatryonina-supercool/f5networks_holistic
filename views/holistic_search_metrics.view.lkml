@@ -190,7 +190,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN ${is_this_year} AND ${source} = 'Amplitude' AND ${channel} IN ('Paid','Organic') THEN ${TABLE}."ENGAGED_SESSIONS" END ;;
     value_format_name: decimal_0
-    description: "North-star signal. Amplitude engaged sessions from search (paid + organic), measured once across both channels."
+    description: "North-star signal. Amplitude engaged sessions from search (paid + organic): 3+ page views, 60+ seconds, or a visit to a trial / demo page. Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline."
   }
 
   measure: total_engaged_sessions_ly {
@@ -199,7 +199,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'Amplitude' AND ${channel} IN ('Paid','Organic') THEN ${TABLE}."ENGAGED_SESSIONS" END ;;
     value_format_name: decimal_0
-    description: "North-star signal. Amplitude engaged sessions from search (paid + organic), measured once across both channels. Last year, same calendar window."
+    description: "North-star signal. Amplitude engaged sessions from search (paid + organic): 3+ page views, 60+ seconds, or a visit to a trial / demo page. Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline. Last year, same calendar window."
   }
 
   measure: total_engaged_sessions_yoy {
@@ -1391,7 +1391,7 @@ view: +f5_networks_holistic_search_dtable {
     type: number
     sql: 1.0 * ${total_engaged_sessions} / NULLIF(${total_search_sessions}, 0) ;;
     value_format_name: percent_1
-    description: "Engaged sessions ÷ search sessions."
+    description: "Engaged sessions ÷ search sessions. Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline."
   }
 
   measure: engagement_rate_ly {
@@ -1400,7 +1400,7 @@ view: +f5_networks_holistic_search_dtable {
     type: number
     sql: 1.0 * ${total_engaged_sessions_ly} / NULLIF(${total_search_sessions_ly}, 0) ;;
     value_format_name: percent_1
-    description: "Engaged sessions ÷ search sessions."
+    description: "Engaged sessions ÷ search sessions. Not comparable before Sep 7, 2026 (Adobe to Amplitude move); use Sep 7, 2026 as the baseline."
   }
 
   measure: engagement_rate_yoy {
