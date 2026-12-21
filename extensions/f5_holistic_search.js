@@ -354,7 +354,7 @@ Last year: ${J(h[B],i)}</title></g>
       </div>`}function Ct(){let l=v(),d=h(),p={overview:vr,funnel:mr,explore:br,ai:yr,defs:wr}[i.tab](),g=document.activeElement,m=g&&g.dataset&&g.dataset.act==="search",w=m?g.selectionStart:null;if(u.className=`f5${i.dark?" dark":""}`,u.innerHTML=`
       <header class="hero">
         <div class="brand"><div class="logo">${Ml}</div>
-          <div><div class="sub">Paid + Organic \xB7 North Star: <b>\u2605 Engaged Sessions</b> \xB7 F5 \xD7 DEPT</div></div>
+          <div><h1>Holistic Search Pulse</h1><div class="sub">Paid + Organic \xB7 North Star: <b>\u2605 Engaged Sessions</b> \xB7 F5 \xD7 DEPT</div></div>
           <div class="hero-right">
             <span class="fresh"><i></i>${l?`Data through ${ur(l)}`:"Loading\u2026"}</span>
             <button class="icon-btn" data-act="refresh" title="Re-run queries">\u21BB</button>
