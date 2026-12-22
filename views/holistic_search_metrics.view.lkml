@@ -300,7 +300,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN ${is_this_year} AND ${source} = 'Amplitude' AND ${channel} IN ('Paid','Organic') THEN ${TABLE}."KEY_SITE_ACTIONS" END ;;
     value_format_name: decimal_0
-    description: "High-value on-site actions. Framework pending F5 approval; the source column is empty until then."
+    description: "High-value actions from search visits: trial, demo and Contact F5 requests, plus video starts and completes (Amplitude). Data starts Apr 1, 2026; video starts Sep 7, 2026, so earlier periods are lower and there is no last-year comparison yet."
   }
 
   measure: total_key_site_actions_ly {
@@ -309,7 +309,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'Amplitude' AND ${channel} IN ('Paid','Organic') THEN ${TABLE}."KEY_SITE_ACTIONS" END ;;
     value_format_name: decimal_0
-    description: "High-value on-site actions. Framework pending F5 approval; the source column is empty until then. Last year, same calendar window."
+    description: "High-value actions from search visits: trial, demo and Contact F5 requests, plus video starts and completes (Amplitude). Data starts Apr 1, 2026; video starts Sep 7, 2026, so earlier periods are lower and there is no last-year comparison yet. Last year, same calendar window."
   }
 
   measure: total_key_site_actions_yoy {
@@ -354,7 +354,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN ${is_this_year} AND ${source} = 'SEM File (Marketo)' AND ${channel} IN ('Paid','Organic') THEN ${TABLE}."MQLS" END ;;
     value_format_name: decimal_0
-    description: "Marketing Qualified Leads attributed to search (paid + organic), Marketo SEM file."
+    description: "Marketing Qualified Leads attributed to search, Marketo SEM file. The SEM file has almost no organic MQLs from Jul 2026 and is paid search (cpc) only from Oct 2026, so last-year comparisons are understated."
   }
 
   measure: total_mqls_ly {
@@ -363,7 +363,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'SEM File (Marketo)' AND ${channel} IN ('Paid','Organic') THEN ${TABLE}."MQLS" END ;;
     value_format_name: decimal_0
-    description: "Marketing Qualified Leads attributed to search (paid + organic), Marketo SEM file. Last year, same calendar window."
+    description: "Marketing Qualified Leads attributed to search, Marketo SEM file. The SEM file has almost no organic MQLs from Jul 2026 and is paid search (cpc) only from Oct 2026, so last-year comparisons are understated. Last year, same calendar window."
   }
 
   measure: total_mqls_yoy {
@@ -381,7 +381,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN ${is_this_year} AND ${source} = 'SEM File (Marketo)' AND ${channel} IN ('Paid','Organic') THEN ${TABLE}."PIPELINE" END ;;
     value_format_name: usd_0
-    description: "Sales pipeline influenced by search (paid + organic), Marketo SEM file."
+    description: "Sales pipeline influenced by search, Marketo SEM file. The SEM file has almost no organic MQLs from Jul 2026 and is paid search (cpc) only from Oct 2026, so last-year comparisons are understated."
   }
 
   measure: total_pipeline_ly {
@@ -390,7 +390,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'SEM File (Marketo)' AND ${channel} IN ('Paid','Organic') THEN ${TABLE}."PIPELINE" END ;;
     value_format_name: usd_0
-    description: "Sales pipeline influenced by search (paid + organic), Marketo SEM file. Last year, same calendar window."
+    description: "Sales pipeline influenced by search, Marketo SEM file. The SEM file has almost no organic MQLs from Jul 2026 and is paid search (cpc) only from Oct 2026, so last-year comparisons are understated. Last year, same calendar window."
   }
 
   measure: total_pipeline_yoy {
@@ -768,7 +768,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN ${is_this_year} AND ${source} = 'SEM File (Marketo)' AND ${channel} = 'Organic' THEN ${TABLE}."MQLS" END ;;
     value_format_name: decimal_0
-    description: "MQLs attributed to organic search, Marketo SEM file."
+    description: "MQLs attributed to organic search, Marketo SEM file. Almost none from Jul 2026, and none from Oct 2026: the file is paid search (cpc) only."
   }
 
   measure: total_organic_mqls_ly {
@@ -777,7 +777,7 @@ view: +f5_networks_holistic_search_dtable {
     type: sum
     sql: CASE WHEN NOT ${is_this_year} AND ${report_raw} <= ${source_freshness.max_report_date} AND ${source} = 'SEM File (Marketo)' AND ${channel} = 'Organic' THEN ${TABLE}."MQLS" END ;;
     value_format_name: decimal_0
-    description: "MQLs attributed to organic search, Marketo SEM file. Last year, same calendar window."
+    description: "MQLs attributed to organic search, Marketo SEM file. Almost none from Jul 2026, and none from Oct 2026: the file is paid search (cpc) only. Last year, same calendar window."
   }
 
   measure: total_organic_mqls_yoy {

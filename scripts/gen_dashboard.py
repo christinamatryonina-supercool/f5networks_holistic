@@ -182,7 +182,7 @@ stages = [
         ("f_cs", "Paid Click Share", "paid_click_share", "paid_click_share_yoy", "0.0%", True),
         ("f_sov", "Organic SOV", "organic_sov", "organic_sov_yoy", "0.00%", True)]),
     ("Consideration", "Demand Consideration", "Mid-funnel search · engage evaluating researchers", [
-        ("f_ksa", "Key Site Actions (HVAs) · pending approval", "total_key_site_actions", "total_key_site_actions_ly", "#,##0", False),
+        ("f_ksa", "Key Site Actions (HVAs)", "total_key_site_actions", "total_key_site_actions_ly", "#,##0", False),
         ("f_ret", "Return Visitors", "total_returning_visitors", "total_returning_visitors_ly", "#,##0", False),
         ("f_er", "Engagement Rate", "engagement_rate", "engagement_rate_yoy", "0.0%", True)]),
     ("Capture", "Demand Capture", "Lower-funnel search · capture active buyers", [
@@ -202,8 +202,11 @@ for s, (key, name, sub, tiles) in enumerate(stages):
             awaiting_card(tk, title, "Organic", row + 3 + t * 3, c, 8, 3)
             continue
         if tk == "f_ksa":
-            awaiting_card(tk, "Key Site Actions (HVAs)", "Holistic", row + 3 + t * 3, c, 8, 3,
-                          pill="pending", note="Waiting for the HVA column in the Amplitude file")
+            # no last-year data until Apr 2027, so no comparison on this tile
+            el(name=tk, title=title, model=MODEL, explore=EXPLORE, type="single_value", fields=[f(cy)],
+               listen=LISTEN, show_single_value_title=True, single_value_title=f"{title} · since Apr 2026",
+               value_format=fmt, show_comparison=False, custom_color_enabled=True, custom_color=STAGE[key],
+               row=row + 3 + t * 3, col=c, width=8, height=3)
             continue
         el(name=tk, title=title, model=MODEL, explore=EXPLORE, type="single_value", fields=[f(cy), f(cmp_)],
            listen=LISTEN, show_single_value_title=True, single_value_title=title, value_format=fmt,
@@ -334,8 +337,8 @@ DEFS = [
     ("Organic", "Natural Search Visits", "Organic (SEO) sessions from search engines (Amplitude)."),
     ("Organic", "Natural Search WFS", "Web form submits from organic search traffic (Amplitude)."),
     ("Organic", "Organic Impressions", "Times F5 appeared in organic SERPs (Google Search Console)."),
-    ("Holistic", "Key Site Actions (HVAs)", "High-value on-site actions (doc views, demo requests, tool usage). Framework pending F5 approval."),
-    ("Holistic", "Pipeline", "Sales pipeline influenced by search (Marketo SEM file)."),
+    ("Holistic", "Key Site Actions (HVAs)", "High-value actions from search visits: trial, demo and Contact F5 requests, plus video starts and completes (Amplitude). Data starts Apr 1, 2026; video starts Sep 7, 2026, so earlier periods are lower and there is no last-year comparison yet."),
+    ("Holistic", "Pipeline", "Sales pipeline influenced by search (Marketo SEM file). The SEM file has almost no organic MQLs from Jul 2026 and is paid search (cpc) only from Oct 2026, so last-year comparisons are understated."),
     ("Organic", "Organic Rank (min–max)", "Range of organic ranking positions a page / query holds, shown as min–max (not average), since a query can rank across multiple pages."),
     ("Holistic", "Holistic (Clicks / Impr.)", "Paid + organic, summed for like-for-like comparison."),
     ("AI", "LLM / AI Referrals", "Sessions referred by LLM and AI-search surfaces (Amplitude channel = LLM). Proxy for page-level citations."),

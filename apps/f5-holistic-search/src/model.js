@@ -30,7 +30,7 @@ export const COMPARES = [
 // cookie decliners drop out of Organic / Paid, and display traffic fell away (sessions -60%,
 // engagement rate 13% -> 71%). Comparisons that reach back before this date are not like-for-like.
 export const AMP_BREAK = '2026-09-07';
-export const AMP_BREAK_KPIS = ['es', 'er', 'sess', 'nsv', 'ret', 'cpes', 'llme'];
+export const AMP_BREAK_KPIS = ['es', 'er', 'sess', 'nsv', 'ret', 'cpes', 'llme', 'ksa'];
 
 // Sources no longer used by F5 reporting: hidden from Data health.
 export const RETIRED_SOURCES = ['Funnel File (Marketo)', 'Semrush'];
@@ -75,11 +75,10 @@ export const KPIS = {
   opos: K('opos', 'Avg. Organic Position', 'Organic', 'organic_avg_position', 'dec1', 'diff', 'down', 'Impression-weighted average ranking position. Lower is better.'),
   // funnel
   ksa: K('ksa', 'Key Site Actions (HVAs)', 'Holistic', 'total_key_site_actions', 'int', 'pct', 'up',
-    'High-value on-site actions (doc views, demo requests, tool usage). Framework pending F5 approval.',
-    { awaiting: true, pill: 'pending', note: 'Waiting for the HVA column in the Amplitude file' }),
+    'High-value actions from search visits: trial, demo and Contact F5 requests, plus video starts and completes (Amplitude). Data starts Apr 1, 2026; video starts Sep 7, 2026, so earlier periods are lower and there is no last-year comparison yet.'),
   ret: K('ret', 'Return Visitors', 'Holistic', 'total_returning_visitors', 'compact', 'pct', 'up', 'Returning visitors from paid + organic search (Amplitude).'),
   er: K('er', 'Engagement Rate', 'Holistic', 'engagement_rate', 'pct1', 'pts', 'up', 'Engaged sessions ÷ search sessions.'),
-  mqls: K('mqls', 'MQLs (search)', 'Holistic', 'total_mqls', 'int', 'pct', 'up', 'MQLs attributed to paid + organic search (Marketo SEM file).'),
+  mqls: K('mqls', 'MQLs (search)', 'Holistic', 'total_mqls', 'int', 'pct', 'up', 'MQLs attributed to search (Marketo SEM file). The SEM file has almost no organic MQLs from Jul 2026 and is paid search (cpc) only from Oct 2026, so last-year comparisons are understated.'),
   pipe: K('pipe', 'Pipeline', 'Holistic', 'total_pipeline', 'usdc', 'pct', 'up', 'Sales pipeline influenced by search (Marketo SEM file).'),
   wfs: K('wfs', 'Web Form Submits', 'Holistic', 'total_web_form_submits', 'int', 'pct', 'up', 'Web form submits from paid + organic search sessions (Amplitude).'),
   sess: K('sess', 'Search Sessions', 'Holistic', 'total_search_sessions', 'compact', 'pct', 'up', 'Amplitude sessions from paid + organic search.'),
@@ -134,8 +133,8 @@ export const GLOSSARY = [
   ['Organic', 'Natural Search Visits', 'Organic (SEO) sessions from search engines.'],
   ['Organic', 'Natural Search WFS', 'Web form submits from organic search traffic.'],
   ['Organic', 'Organic Impressions', 'Times F5 appeared in organic SERPs (GSC).'],
-  ['Holistic', 'Key Site Actions (HVAs)', 'High-value on-site actions (doc views, demo requests, tool usage). Framework pending F5 approval.'],
-  ['Holistic', 'Pipeline', 'Sales pipeline influenced by search.'],
+  ['Holistic', 'Key Site Actions (HVAs)', 'High-value actions from search visits: trial, demo and Contact F5 requests, plus video starts and completes (Amplitude). Data starts Apr 1, 2026; video starts Sep 7, 2026, so earlier periods are lower and there is no last-year comparison yet.'],
+  ['Holistic', 'Pipeline', 'Sales pipeline influenced by search. The SEM file has almost no organic MQLs from Jul 2026 and is paid search (cpc) only from Oct 2026, so last-year comparisons are understated.'],
   ['Organic', 'Organic Rank (min–max)', 'Range of organic ranking positions a page / query holds, shown as min–max (not average), since a query can rank across multiple pages.'],
   ['Holistic', 'Holistic (Clicks / Impr.)', 'Paid + organic, summed for like-for-like comparison.'],
   ['AI', 'LLM / AI Referrals', 'Sessions referred by LLM and AI-search surfaces (Amplitude). Proxy for page-level citations.'],

@@ -41,3 +41,19 @@ SELECT DATE_TRUNC('month', "DATE") AS month, "CHANNEL", SUM("SESSIONS") AS sessi
 FROM DWH.DBO."F5_sFTP_AmpDataPull"
 WHERE "DATE" >= '2026-03-01' AND "CHANNEL" ILIKE 'Paid%'
 GROUP BY 1, 2 ORDER BY 1, 2;
+
+-- 5) New Amplitude columns (Dec 21 file amp_4.1.26-9.6.26.csv adds TRIAL_REQUESTS, DEMO_REQUESTS,
+--    CONTACT_REQUESTS, VIDEO_STARTS, VIDEO_COMPLETES, HVA_TOTAL). Did the load keep them?
+SELECT COLUMN_NAME FROM DWH.INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'DBO' AND TABLE_NAME = 'F5_sFTP_AmpDataPull'
+  AND COLUMN_NAME IN ('TRIAL_REQUESTS','DEMO_REQUESTS','CONTACT_REQUESTS','VIDEO_STARTS','VIDEO_COMPLETES','HVA_TOTAL');  -- expect 6 rows
+
+-- 6) After the Apr-Sep history file loads: Paid Search sessions per month should DROP to the file's numbers,
+--    not add up.  Expected (from the file): Apr 49,009 · May 34,542 · Jun 37,651 · Jul 28,838 · Aug 34,379.
+--    Before the reload the table had: Apr 61,214 · May 65,875 · Jun 115,983 · Jul 36,474 · Aug 93,922.
+--    Anything ABOVE the old numbers means the file was appended -> double counting.
+SELECT DATE_TRUNC('month', "DATE") AS month, SUM(IFF("CHANNEL" = 'Paid Search', "SESSIONS", 0)) AS paid_search_sessions,
+       SUM(IFF("CHANNEL" = 'Paid Display', "SESSIONS", 0)) AS paid_display_sessions, COUNT(*) AS rows_
+FROM DWH.DBO."F5_sFTP_AmpDataPull"
+WHERE "DATE" BETWEEN '2026-04-01' AND '2026-09-06'
+GROUP BY 1 ORDER BY 1;

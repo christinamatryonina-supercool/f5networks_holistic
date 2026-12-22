@@ -479,7 +479,7 @@ export function createApp(root, api, host = {}) {
           <p><b>Comparison.</b> "Same days last year" uses last year's rows, stacked onto this year's calendar and capped at each source's latest day. "Same days previous quarter / month / week" compares the same window moved back by a quarter, a month or 7 days, up to the last loaded day.</p>
           <p><b>One owner per metric.</b> Sessions and engagement come from Amplitude, spend and paid clicks from Google Ads, organic clicks and rank from Search Console, MQLs and pipeline from the Marketo SEM file. They never double-count. Share of Voice is awaiting its new source.</p>
           <p><b>F5 fiscal calendar.</b> FY starts October 1: Fiscal QTD and YTD follow it.</p>
-          <p><b>Known gaps.</b> Paid Clicks by page is estimated by ad group (Google Ads has no clicks by landing page). GSC theater is mostly "Unassigned". APCJ has no paid search. Key Site Actions await F5's framework.</p>
+          <p><b>Known gaps.</b> Paid Clicks by page is estimated by ad group (Google Ads has no clicks by landing page). GSC theater is mostly "Unassigned". APCJ has no paid search. Key Site Actions (HVAs) start Apr 2026, and video actions Sep 7, 2026. MQLs and Pipeline are paid search only from Oct 2026 (almost no organic from Jul 2026).</p>
           <p><button class="seg" style="padding:6px 14px;border-radius:999px" data-act="openDash">Open the classic LookML dashboard ↗</button></p></div></div>
       </div>`;
   }

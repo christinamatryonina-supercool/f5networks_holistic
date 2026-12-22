@@ -14,6 +14,8 @@
 --   Shares of one ad group add up to 1, so paid totals do not change.
 --   Search for "DTB-125" to see every edited line.
 -- Also: COPY GRANTS added so the Looker role keeps SELECT after the replace.
+-- Change 21 Dec 2026: Key Site Actions (HVAs) = Amplitude HVA_TOTAL. Apply only after
+--   F5_sFTP_AmpDataPull has the HVA columns (sql/qa_f5_feeds.sql, check 5).
 -- =====================================================================================
 
 create or replace dynamic table DWH.DBO."F5Networks_Holistic_Search_dtable"(
@@ -521,7 +523,7 @@ unioned AS (
         a."RETURNING_VISITORS" AS returning_visitors,
         a."PAGE_VIEWS" AS page_views,
         a."WEB_FORM_SUBMITS" AS web_form_submits,
-        NULL AS key_site_actions,
+        a."HVA_TOTAL" AS key_site_actions,                                          -- Dec 2026: HVA columns added by F5 (trial + demo + contact + video start + video complete)
         NULL AS mls,
         NULL AS mqls,
         NULL AS tals,
@@ -589,7 +591,7 @@ unioned AS (
         s."Marketing Leads" AS mls,
         s.MQL AS mqls,
         IFF(s.TQL IS NULL, NULL, s.TAL) AS tals,                                    -- files from SEM_11.9.26 have no TAL/TQL (pipeline shifted into TAL)
-        s.TQL AS tqls,
+        s.TQL AS tqls,                                                              -- TAL/TQL names kept: from mid-Nov 2026 F5 fills them with DAL/DRM (new Marketo L2Q scoring, equivalent per F5)
         TRY_TO_NUMBER(REGEXP_REPLACE(UPPER(REPLACE(REPLACE(TRIM(s."Multi Touch Pipeline"), '$', ''), ',', '')), '[KMB]$', ''), 38, 2)
           * CASE RIGHT(UPPER(TRIM(s."Multi Touch Pipeline")), 1)
                 WHEN 'K' THEN 1e3 WHEN 'M' THEN 1e6 WHEN 'B' THEN 1e9 ELSE 1 END AS pipeline,   -- '$736K', '8,149'
