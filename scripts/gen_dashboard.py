@@ -159,7 +159,8 @@ el(name="by_theater", title="General performance by theater", model=MODEL, explo
            f("organic_sov"), f("organic_sov_yoy"), f("total_paid_mqls"), f("total_paid_mqls_yoy"),
            f("paid_cost_per_engaged_session"), f("paid_cost_per_engaged_session_yoy"), f("paid_cost_per_mql"), f("paid_cost_per_mql_yoy"),
            f("total_natural_search_visits"), f("total_natural_search_visits_yoy"), f("total_natural_search_wfs"), f("total_natural_search_wfs_yoy")],
-   sorts=[f("theater")], listen={"Period": f("report_date"), "GTM Pillar": f("gtm_pillar")},
+   sorts=[f("theater")], filters={f("theater"): "-Unassigned"},   # Search Console rows: no theater, empty here
+   listen={"Period": f("report_date"), "GTM Pillar": f("gtm_pillar")},
    series_labels={f("total_engaged_sessions"): "★ Engaged Sessions", f("total_engaged_sessions_yoy"): "YoY",
                   f("paid_click_share"): "Paid Click Share", f("paid_click_share_yoy"): "YoY",
                   f("organic_sov"): "Organic SOV (awaiting source)", f("organic_sov_yoy"): "YoY",
@@ -169,7 +170,7 @@ el(name="by_theater", title="General performance by theater", model=MODEL, explo
                   f("total_natural_search_visits"): "Natural Search Visits", f("total_natural_search_visits_yoy"): "YoY",
                   f("total_natural_search_wfs"): "Natural Search WFS", f("total_natural_search_wfs_yoy"): "YoY"},
    note_state="collapsed", note_display="hover",
-   note_text="APCJ has no paid search. GSC rows are mostly 'Unassigned' upstream, so organic share metrics are global only.",
+   note_text="APCJ has no paid search. Unknown = visits without a region in the Amplitude file. Search Console has no theater, so its rows are not listed.",
    row=row, col=0, width=24, height=6)
 row += 6
 

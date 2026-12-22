@@ -457,6 +457,7 @@
     type: "looker_grid"
     fields: ["f5_networks_holistic_search_dtable.theater", "f5_networks_holistic_search_dtable.total_engaged_sessions", "f5_networks_holistic_search_dtable.total_engaged_sessions_yoy", "f5_networks_holistic_search_dtable.paid_click_share", "f5_networks_holistic_search_dtable.paid_click_share_yoy", "f5_networks_holistic_search_dtable.organic_sov", "f5_networks_holistic_search_dtable.organic_sov_yoy", "f5_networks_holistic_search_dtable.total_paid_mqls", "f5_networks_holistic_search_dtable.total_paid_mqls_yoy", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session_yoy", "f5_networks_holistic_search_dtable.paid_cost_per_mql", "f5_networks_holistic_search_dtable.paid_cost_per_mql_yoy", "f5_networks_holistic_search_dtable.total_natural_search_visits", "f5_networks_holistic_search_dtable.total_natural_search_visits_yoy", "f5_networks_holistic_search_dtable.total_natural_search_wfs", "f5_networks_holistic_search_dtable.total_natural_search_wfs_yoy"]
     sorts: ["f5_networks_holistic_search_dtable.theater"]
+    filters: {"f5_networks_holistic_search_dtable.theater": "-Unassigned"}
     listen: {"Period": "f5_networks_holistic_search_dtable.report_date", "GTM Pillar": "f5_networks_holistic_search_dtable.gtm_pillar"}
     col: 0
     enable_conditional_formatting: false
@@ -471,7 +472,7 @@
     minimum_column_width: 70
     note_display: "hover"
     note_state: "collapsed"
-    note_text: "APCJ has no paid search. GSC rows are mostly 'Unassigned' upstream, so organic share metrics are global only."
+    note_text: "APCJ has no paid search. Unknown = visits without a region in the Amplitude file. Search Console has no theater, so its rows are not listed."
     row: 20
     rows_font_size: "12"
     series_labels: {"f5_networks_holistic_search_dtable.total_engaged_sessions": "★ Engaged Sessions", "f5_networks_holistic_search_dtable.total_engaged_sessions_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_click_share": "Paid Click Share", "f5_networks_holistic_search_dtable.paid_click_share_yoy": "YoY", "f5_networks_holistic_search_dtable.organic_sov": "Organic SOV (awaiting source)", "f5_networks_holistic_search_dtable.organic_sov_yoy": "YoY", "f5_networks_holistic_search_dtable.total_paid_mqls": "MQLs", "f5_networks_holistic_search_dtable.total_paid_mqls_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session": "Cost / Eng. Sess.", "f5_networks_holistic_search_dtable.paid_cost_per_engaged_session_yoy": "YoY", "f5_networks_holistic_search_dtable.paid_cost_per_mql": "Cost / MQL", "f5_networks_holistic_search_dtable.paid_cost_per_mql_yoy": "YoY", "f5_networks_holistic_search_dtable.total_natural_search_visits": "Natural Search Visits", "f5_networks_holistic_search_dtable.total_natural_search_visits_yoy": "YoY", "f5_networks_holistic_search_dtable.total_natural_search_wfs": "Natural Search WFS", "f5_networks_holistic_search_dtable.total_natural_search_wfs_yoy": "YoY"}

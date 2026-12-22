@@ -355,8 +355,9 @@ export function createApp(root, api, host = {}) {
     const ins = `<div class="card"><div class="card-head"><div><h3>What moved</h3><div class="hint">Auto-generated: this period ${esc(vsText())}</div></div></div>
       <div class="insights">${insights(kr, rows('pageTypes'))}</div></div>`;
     const cards = LENSES[state.lens].cards.map((k) => kpiCard(k, kr, tr)).join('');
-    const th = rows('theater');
     const tcols = ['es', 'cs', 'sov', 'mql', 'cpes', 'cpmql', 'nsv', 'nswfs'].map((k) => KPIS[k]);
+    // Search Console has no theater, so its "Unassigned" row is empty for every metric here: hide all-zero rows
+    const th = rows('theater')?.filter((r) => tcols.some((k) => !k.awaiting && Number(r[k.cy])));
     const cell = (k, r) => {
       if (k.awaiting) return `<td class="muted" title="${esc(k.pill || 'awaiting source')}">—</td><td></td>`;
       const t = tone(r[k.yoy], k.good, k.kind);
@@ -374,7 +375,7 @@ export function createApp(root, api, host = {}) {
         <span style="margin-left:auto" class="legend"><span><i class="cy"></i>This period</span><span><i class="ly"></i>${c.legend}</span><span>Cost: lower is better</span></span></div>
       ${errBox('kpi')}
       <div class="row c4">${cards}</div>
-      <div class="card"><div class="card-head"><div><h3>General performance by theater</h3><div class="hint">Click a theater to filter the whole app · GSC rows are mostly "Unassigned" upstream, so organic share is global</div></div></div>${theaterTbl}</div>`;
+      <div class="card"><div class="card-head"><div><h3>General performance by theater</h3><div class="hint">Click a theater to filter the whole app · Unknown = visits without a region in the Amplitude file</div></div></div>${theaterTbl}</div>`;
   }
 
   function viewFunnel() {
@@ -517,7 +518,7 @@ export function createApp(root, api, host = {}) {
         <div class="grp" style="margin-left:auto"><label>Lens</label><div class="seg lens">
           ${Object.entries(LENSES).map(([k, v]) => `<button class="${state.lens === k ? 'on' : ''}" data-act="lens" data-v="${k}">${v.label}</button>`).join('')}</div></div>
       </div>
-      <main class="page">${through() && crossesBreak() ? `<div class="brk-banner"><b>⚠ Not like-for-like:</b> F5 moved web analytics from Adobe to Amplitude on September 7, 2026. The engaged-session rule is the same, but one-page visits can now be timed, cookie decliners drop out of Organic / Paid and display traffic fell away (engagement rate 13% → 71%). F5 advises treating Sep 7 as a new baseline. Comparisons marked ⚠ (Engaged Sessions, Sessions, Engagement Rate, Return Visitors, Natural Search Visits, Cost / Engaged Session) reach back before that change. For a fair read, compare periods after Sep 7 (e.g. Last 28 days vs previous month), or use page views and form fills for YoY.</div>` : ''}${body}
+      <main class="page">${through() && crossesBreak() ? `<div class="brk-banner"><b>⚠ Adobe → Amplitude move on Sep 7, 2026</b> (engagement rate 13% → 71%): comparisons marked ⚠ are not like-for-like.</div>` : ''}${body}
         <div class="foot">F5 Holistic Search Pulse · ${esc(p.label)} · ${esc(cmp().label)} · Google Ads · Search Console · Amplitude · Marketo SEM · built by DEPT</div></main>`;
     if (searching) {
       const s = el.querySelector('[data-act="search"]');

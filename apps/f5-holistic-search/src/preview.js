@@ -82,6 +82,7 @@ const api = {
       if (dim) row[dim] = k;
       const share = !dim ? 1 : /report_/.test(dim) ? 1 / keys.length : weights[i] / wsum;
       meas.forEach((m) => { row[m] = measure(strip(m), share, i, keys.length); });
+      if (dim && strip(dim) === 'theater' && k === 'Unassigned') meas.forEach((m) => { row[m] = m.endsWith('_yoy') ? null : 0; }); // like prod
       if (fields.includes('source_freshness.max_report_date')) {
         const lag = { Semrush: 9, 'SEM File (Marketo)': 4 }[k] ?? (k === 'Amplitude' ? 2 : 1);
         row['source_freshness.max_report_date'] = new Date(Date.UTC(2026, 11, 8) - lag * 864e5).toISOString().slice(0, 10);
